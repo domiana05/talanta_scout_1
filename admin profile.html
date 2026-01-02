@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Admin Profile</title>
+    <link rel="stylesheet" href="../css/admin dashboard.css">
+    <link rel="stylesheet" href="../css/admin profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+</head>
+<body>
+  
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>ADMIN DASHBOARD</h1>
+            <div class="package-badge admin">ADMIN ACCESS</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="../html/admin dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/admin user management.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/admin lobby.html" class="nav-item">
+                        <i class="fas fa-door-open"></i>
+                        <span>Lobby</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#subscription-control" class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Subscription Control</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#content-management" class="nav-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Content Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#platform-analysis" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Platform Analysis</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#audit-logs" class="nav-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#support-moderation" class="nav-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Support & Moderation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/admin system settings.html" class="nav-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="../html/admin profile.html" class="nav-item">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>My Profile</h2>
+                <p class="header-subtitle">Manage your account settings and preferences</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="dashboardDate" value="2025-01-08">
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=SA" alt="Profile" class="profile-img">
+                        <span class="profile-name">Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="../html/admin profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Container -->
+        <div class="profile-container-main">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar-section">
+                    <div class="avatar-container">
+                        <img src="https://via.placeholder.com/150x150/1B5E20/FFFFFF?text=AU" alt="Admin User" class="profile-avatar" id="profileAvatar">
+                        <div class="avatar-overlay" id="avatarOverlay">
+                            <i class="fas fa-camera"></i>
+                            <span>Change Photo</span>
+                        </div>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                    </div>
+                    <div class="profile-info">
+                        <h1 id="profileName">Admin User</h1>
+                        <p class="profile-role">System Administrator</p>
+                        <p class="profile-email" id="profileEmail">admin@talantascout.com</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number">247</span>
+                                <span class="stat-label">Actions Today</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">1,842</span>
+                                <span class="stat-label">Total Actions</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">98%</span>
+                                <span class="stat-label">Activity Score</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" id="editProfileBtn">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-primary" id="saveProfileBtn" style="display: none;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button class="btn btn-secondary" id="cancelEditBtn" style="display: none;">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Content Tabs -->
+            <div class="profile-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="personal">Personal Information</button>
+                    <button class="tab-header" data-tab="security">Security</button>
+                    <button class="tab-header" data-tab="preferences">Preferences</button>
+                    <button class="tab-header" data-tab="activity">Activity Log</button>
+                </div>
+
+                <div class="tab-content">
+                    <!-- Personal Information Tab -->
+                    <div class="tab-pane active" id="personal-tab">
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-control" value="Admin" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-control" value="User" disabled>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" class="form-control" value="admin@talantascout.com" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" class="form-control" value="+254 712 345 678" disabled>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" class="form-control" rows="4" disabled>Senior System Administrator at TalantaScout with over 5 years of experience in platform management and user support.</textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Professional Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="department">Department</label>
+                                    <input type="text" id="department" class="form-control" value="Technical Operations" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="position">Position</label>
+                                    <input type="text" id="position" class="form-control" value="System Administrator" disabled>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="employeeId">Employee ID</label>
+                                    <input type="text" id="employeeId" class="form-control" value="TSA-2020-001" disabled>
+                                </div>
+                                <div class="form-group">
+                                    <label for="joinDate">Join Date</label>
+                                    <input type="date" id="joinDate" class="form-control" value="2020-03-15" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="tab-pane" id="security-tab">
+                        <div class="form-section">
+                            <h3>Password Management</h3>
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" class="form-control">
+                                <div class="form-text">Enter your current password to make changes</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" class="form-control">
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill" id="passwordStrength"></div>
+                                        </div>
+                                        <span class="strength-text" id="passwordStrengthText">Password strength</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" class="form-control">
+                                    <div class="form-text" id="passwordMatchText"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Two-Factor Authentication</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                                <div class="security-action">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="twoFactorToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Authenticator App</h4>
+                                    <p>Use an authenticator app to generate verification codes</p>
+                                </div>
+                                <div class="security-action">
+                                    <button class="btn btn-secondary" id="setupAuthenticatorBtn">
+                                        <i class="fas fa-qrcode"></i> Setup
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Login Security</h3>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login Alerts</h4>
+                                    <p>Get notified when someone logs into your account from a new device</p>
+                                </div>
+                                <div class="security-action">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="loginAlertsToggle" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Active Sessions</h4>
+                                    <p>Manage your currently active login sessions</p>
+                                </div>
+                                <div class="security-action">
+                                    <button class="btn btn-secondary" id="viewSessionsBtn">
+                                        <i class="fas fa-desktop"></i> View Sessions
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Tab -->
+                    <div class="tab-pane" id="preferences-tab">
+                        <div class="form-section">
+                            <h3>Notification Preferences</h3>
+                            <div class="preference-group">
+                                <h4>Email Notifications</h4>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="emailSystemAlerts" checked>
+                                    <label for="emailSystemAlerts">System alerts and updates</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="emailSecurityAlerts" checked>
+                                    <label for="emailSecurityAlerts">Security alerts</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="emailWeeklyReports">
+                                    <label for="emailWeeklyReports">Weekly activity reports</label>
+                                </div>
+                            </div>
+
+                            <div class="preference-group">
+                                <h4>In-App Notifications</h4>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="inAppSystemAlerts" checked>
+                                    <label for="inAppSystemAlerts">System notifications</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="inAppUserActions" checked>
+                                    <label for="inAppUserActions">User action alerts</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="inAppSupportTickets" checked>
+                                    <label for="inAppSupportTickets">New support tickets</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Interface Preferences</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="language">Language</label>
+                                    <select id="language" class="form-control select">
+                                        <option value="en" selected>English</option>
+                                        <option value="sw">Swahili</option>
+                                        <option value="fr">French</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timezone">Timezone</label>
+                                    <select id="timezone" class="form-control select">
+                                        <option value="east-africa" selected>East Africa Time (EAT)</option>
+                                        <option value="utc">UTC</option>
+                                        <option value="gmt">GMT</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="dateFormat">Date Format</label>
+                                <select id="dateFormat" class="form-control select">
+                                    <option value="dd-mm-yyyy">DD-MM-YYYY</option>
+                                    <option value="mm-dd-yyyy">MM-DD-YYYY</option>
+                                    <option value="yyyy-mm-dd" selected>YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Dashboard Preferences</h3>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="compactView">
+                                <label for="compactView">Use compact dashboard view</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="autoRefresh" checked>
+                                <label for="autoRefresh">Auto-refresh dashboard data</label>
+                            </div>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="showCharts" checked>
+                                <label for="showCharts">Show analytics charts</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Log Tab -->
+                    <div class="tab-pane" id="activity-tab">
+                        <div class="activity-filters">
+                            <div class="filter-group">
+                                <label for="activityType">Activity Type</label>
+                                <select id="activityType" class="form-control select">
+                                    <option value="all">All Activities</option>
+                                    <option value="login">Login Events</option>
+                                    <option value="user_management">User Management</option>
+                                    <option value="system_changes">System Changes</option>
+                                    <option value="content_moderation">Content Moderation</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="activityDate">Date Range</label>
+                                <select id="activityDate" class="form-control select">
+                                    <option value="today">Today</option>
+                                    <option value="week" selected>Last 7 Days</option>
+                                    <option value="month">Last 30 Days</option>
+                                    <option value="custom">Custom Range</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary" id="exportActivityBtn">
+                                <i class="fas fa-download"></i> Export Log
+                            </button>
+                        </div>
+
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">User account approved</div>
+                                    <div class="activity-description">Approved registration for user David Ochieng (USR004)</div>
+                                    <div class="activity-meta">Today at 14:30 • User Management</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Suspicious login detected</div>
+                                    <div class="activity-description">Login attempt from unrecognized device (IP: 102.215.120.45)</div>
+                                    <div class="activity-meta">Today at 12:15 • Security</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">System settings updated</div>
+                                    <div class="activity-description">Updated email notification preferences</div>
+                                    <div class="activity-meta">Yesterday at 16:45 • System Settings</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-video"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">Content moderation completed</div>
+                                    <div class="activity-description">Reviewed and approved 15 training videos</div>
+                                    <div class="activity-meta">Yesterday at 11:20 • Content Moderation</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon error">
+                                    <i class="fas fa-user-slash"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-title">User account suspended</div>
+                                    <div class="activity-description">Suspended account for Grace Akinyi (USR005) for policy violation</div>
+                                    <div class="activity-meta">2 days ago at 09:45 • User Management</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="load-more-container">
+                            <button class="btn btn-secondary" id="loadMoreActivities">
+                                <i class="fas fa-redo"></i> Load More Activities
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Admin Profile - Account Management</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Sessions Modal -->
+    <div class="modal-overlay" id="sessionsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Active Login Sessions</h3>
+                <button class="close-modal" id="closeSessionsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sessions-list">
+                    <div class="session-item current">
+                        <div class="session-info">
+                            <div class="session-device">
+                                <i class="fas fa-desktop"></i>
+                                <span>Windows Desktop - Chrome</span>
+                            </div>
+                            <div class="session-meta">
+                                <span class="session-location">Nairobi, Kenya</span>
+                                <span class="session-ip">192.168.1.100</span>
+                                <span class="session-time">Current session</span>
+                            </div>
+                        </div>
+                        <div class="session-action">
+                            <span class="session-status active">Active</span>
+                        </div>
+                    </div>
+
+                    <div class="session-item">
+                        <div class="session-info">
+                            <div class="session-device">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>iPhone 13 - Safari</span>
+                            </div>
+                            <div class="session-meta">
+                                <span class="session-location">Nairobi, Kenya</span>
+                                <span class="session-ip">196.201.214.78</span>
+                                <span class="session-time">Last active: 2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="session-action">
+                            <button class="btn btn-danger btn-sm">Log Out</button>
+                        </div>
+                    </div>
+
+                    <div class="session-item">
+                        <div class="session-info">
+                            <div class="session-device">
+                                <i class="fas fa-laptop"></i>
+                                <span>MacBook Pro - Firefox</span>
+                            </div>
+                            <div class="session-meta">
+                                <span class="session-location">Mombasa, Kenya</span>
+                                <span class="session-ip">41.89.64.23</span>
+                                <span class="session-time">Last active: 5 days ago</span>
+                            </div>
+                        </div>
+                        <div class="session-action">
+                            <button class="btn btn-danger btn-sm">Log Out</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="logoutAllSessionsBtn">
+                    <i class="fas fa-sign-out-alt"></i> Log Out All Other Sessions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authenticator Setup Modal -->
+    <div class="modal-overlay" id="authenticatorModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Setup Authenticator App</h3>
+                <button class="close-modal" id="closeAuthenticatorModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="authenticator-setup">
+                    <div class="setup-step">
+                        <h4>Step 1: Install an Authenticator App</h4>
+                        <p>Install Google Authenticator or Microsoft Authenticator on your mobile device.</p>
+                    </div>
+
+                    <div class="setup-step">
+                        <h4>Step 2: Scan QR Code</h4>
+                        <div class="qr-code-container">
+                            <div class="qr-code-placeholder">
+                                <i class="fas fa-qrcode"></i>
+                                <p>QR Code would appear here</p>
+                            </div>
+                        </div>
+                        <p class="text-center">Or enter this code manually: <strong>JBSWY3DPEHPK3PXP</strong></p>
+                    </div>
+
+                    <div class="setup-step">
+                        <h4>Step 3: Enter Verification Code</h4>
+                        <div class="verification-input">
+                            <input type="text" id="verificationCode" class="form-control" placeholder="Enter 6-digit code" maxlength="6">
+                            <button class="btn btn-primary" id="verifyCodeBtn">Verify</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../js/admin dashboard.js"></script>
+    <script src="../js/admin profile.js"></script>
+</body>
+</html>

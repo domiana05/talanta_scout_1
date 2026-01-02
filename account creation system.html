@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            /* Primary Green Colors */
+            --primary-color: #1B5E20;
+            --primary-light: #4CAF50;
+            --primary-dark: #0D4E12;
+            --primary-gradient: linear-gradient(135deg, #1B5E20, #4CAF50);
+            
+            /* Accent Yellow Colors */
+            --accent-color: #FFC107;
+            --accent-light: #FFEB3B;
+            --accent-dark: #FF8F00;
+            --accent-gradient: linear-gradient(135deg, #FFC107, #FFEB3B);
+            
+            /* Kenyan Flag Inspired */
+            --kenyan-green: #006633;
+            --kenyan-yellow: #FFD700;
+            --kenyan-red: #CC0000;
+            --kenyan-black: #000000;
+            --kenyan-white: #FFFFFF;
+            
+            /* Status Colors */
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #F44336;
+            --info-color: #2196F3;
+            
+            /* Text Colors */
+            --text-color: #1B5E20;
+            --text-light: #757575;
+            --text-dark: #0D4E12;
+            --text-white: #FFFFFF;
+            
+            /* Background Colors */
+            --background-color: #F8F9FA;
+            --background-light: #FFFFFF;
+            --background-dark: #E8F5E8;
+            --bg-accent: #FFF8E1;
+            --bg-success: #E8F5E8;
+            --bg-warning: #FFF3E0;
+            --bg-error: #FFEBEE;
+            
+            /* Borders and Shadows */
+            --border-color: #E0E0E0;
+            --border-light: #F0F0F0;
+            --border-accent: var(--accent-color);
+            --shadow: 0 4px 16px rgba(27, 94, 32, 0.15);
+            --shadow-hover: 0 8px 24px rgba(27, 94, 32, 0.2);
+            --shadow-large: 0 12px 32px rgba(27, 94, 32, 0.25);
+            --shadow-yellow: 0 4px 16px rgba(255, 193, 7, 0.3);
+            
+            /* Border Radius */
+            --border-radius: 8px;
+            --border-radius-large: 16px;
+            --border-radius-small: 4px;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --text-color: #4CAF50;
+            --text-light: #BDBDBD;
+            --text-dark: #FFFFFF;
+            --background-color: #121212;
+            --background-light: #1E1E1E;
+            --background-dark: #0A0A0A;
+            --bg-accent: #2A2A2A;
+            --border-color: #333333;
+            --border-light: #404040;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-large: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, var(--background-light) 0%, var(--background-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--kenyan-yellow);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--kenyan-yellow);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-link {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--kenyan-yellow);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-xl);
+        }
+
+        /* Account Creation Container */
+        .account-container {
+            background: var(--background-light);
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-large);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .account-header {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            padding: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .account-header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .account-header p {
+            opacity: 0.9;
+        }
+
+        .account-body {
+            padding: var(--spacing-xl);
+        }
+
+        /* Role Selection */
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .role-card {
+            background: var(--background-color);
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .role-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .role-card.selected {
+            border-color: var(--primary-color);
+            background: var(--bg-accent);
+        }
+
+        .role-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-yellow);
+        }
+
+        .role-icon i {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .role-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .role-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Form Styles */
+        .form-container {
+            display: none;
+        }
+
+        .form-container.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            padding: var(--spacing-md);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background-light);
+            color: var(--text-color);
+            font-family: inherit;
+            transition: var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-xl);
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .form-note a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--accent-gradient);
+            color: var(--text-dark);
+            box-shadow: var(--shadow-yellow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: var(--text-white);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            margin-top: auto;
+            border-top: 4px solid var(--kenyan-yellow);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-link {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--kenyan-yellow);
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: var(--spacing-lg);
+            right: var(--spacing-lg);
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-large);
+            padding: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success-color);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error-color);
+        }
+
+        .toast.warning {
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--info-color);
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+
+        .toast.success .toast-icon {
+            color: var(--success-color);
+        }
+
+        .toast.error .toast-icon {
+            color: var(--error-color);
+        }
+
+        .toast.warning .toast-icon {
+            color: var(--warning-color);
+        }
+
+        .toast.info .toast-icon {
+            color: var(--info-color);
+        }
+
+        .toast-message {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .toast-close:hover {
+            color: var(--text-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .role-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+            
+            .nav-links {
+                gap: var(--spacing-md);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .account-body {
+                padding: var(--spacing-md);
+            }
+            
+            .account-header {
+                padding: var(--spacing-lg);
+            }
+            
+            .account-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        button:focus,
+        a:focus,
+        input:focus,
+        select:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --border-color: #000000;
+                --text-light: #000000;
+                --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="account-container">
+            <div class="account-header">
+                <h1>Create Your Account</h1>
+                <p>Join TalantaScout and unlock opportunities in Kenyan football</p>
+            </div>
+            <div class="account-body">
+                <!-- Role Selection -->
+                <div class="role-selection">
+                    <div class="role-card" data-role="player">
+                        <div class="role-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Player</h3>
+                            <p>Showcase your talent and connect with scouts</p>
+                        </div>
+                    </div>
+                    <div class="role-card" data-role="coach">
+                        <div class="role-icon">
+                            <i class="fas fa-whistle"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Coach</h3>
+                            <p>Manage your team and evaluate players</p>
+                        </div>
+                    </div>
+                    <div class="role-card" data-role="scout">
+                        <div class="role-icon">
+                            <i class="fas fa-binoculars"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Scout</h3>
+                            <p>Discover and track football talent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player Registration Form -->
+                <form id="playerForm" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="playerFirstName">First Name</label>
+                            <input type="text" id="playerFirstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerLastName">Last Name</label>
+                            <input type="text" id="playerLastName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerEmail">Email Address</label>
+                            <input type="email" id="playerEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerPhone">Phone Number</label>
+                            <input type="tel" id="playerPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerPassword">Password</label>
+                            <input type="password" id="playerPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerConfirmPassword">Confirm Password</label>
+                            <input type="password" id="playerConfirmPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerPosition">Primary Position</label>
+                            <select id="playerPosition" class="form-control" required>
+                                <option value="">Select Position</option>
+                                <option value="Goalkeeper">Goalkeeper</option>
+                                <option value="Defender">Defender</option>
+                                <option value="Midfielder">Midfielder</option>
+                                <option value="Forward">Forward</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="playerAge">Age</label>
+                            <input type="number" id="playerAge" class="form-control" min="16" max="40" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="playerClub">Current Club/Team</label>
+                            <input type="text" id="playerClub" class="form-control">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="playerBio">Player Bio</label>
+                            <textarea id="playerBio" class="form-control" rows="3" placeholder="Tell us about your football journey..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p class="form-note">
+                            Already have an account? <a href="login.html">Sign in</a>
+                        </p>
+                        <button type="submit" class="btn btn-primary">Create Player Account</button>
+                    </div>
+                </form>
+
+                <!-- Coach Registration Form -->
+                <form id="coachForm" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="coachFirstName">First Name</label>
+                            <input type="text" id="coachFirstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachLastName">Last Name</label>
+                            <input type="text" id="coachLastName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachEmail">Email Address</label>
+                            <input type="email" id="coachEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachPhone">Phone Number</label>
+                            <input type="tel" id="coachPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachPassword">Password</label>
+                            <input type="password" id="coachPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachConfirmPassword">Confirm Password</label>
+                            <input type="password" id="coachConfirmPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachTeam">Current Team</label>
+                            <input type="text" id="coachTeam" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coachLevel">Coaching Level</label>
+                            <select id="coachLevel" class="form-control" required>
+                                <option value="">Select Level</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                                <option value="Professional">Professional</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="coachExperience">Coaching Experience</label>
+                            <textarea id="coachExperience" class="form-control" rows="3" placeholder="Describe your coaching experience..."></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="coachSpecialization">Specialization</label>
+                            <input type="text" id="coachSpecialization" class="form-control" placeholder="e.g., Youth Development, Tactical Analysis">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p class="form-note">
+                            Already have an account? <a href="login.html">Sign in</a>
+                        </p>
+                        <button type="submit" class="btn btn-primary">Create Coach Account</button>
+                    </div>
+                </form>
+
+                <!-- Scout Registration Form -->
+                <form id="scoutForm" class="form-container">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="scoutFirstName">First Name</label>
+                            <input type="text" id="scoutFirstName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutLastName">Last Name</label>
+                            <input type="text" id="scoutLastName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutEmail">Email Address</label>
+                            <input type="email" id="scoutEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutPhone">Phone Number</label>
+                            <input type="tel" id="scoutPhone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutPassword">Password</label>
+                            <input type="password" id="scoutPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutConfirmPassword">Confirm Password</label>
+                            <input type="password" id="scoutConfirmPassword" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutOrganization">Organization</label>
+                            <input type="text" id="scoutOrganization" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scoutRegion">Primary Region</label>
+                            <select id="scoutRegion" class="form-control" required>
+                                <option value="">Select Region</option>
+                                <option value="Nairobi">Nairobi</option>
+                                <option value="Coast">Coast</option>
+                                <option value="Rift Valley">Rift Valley</option>
+                                <option value="Western">Western</option>
+                                <option value="Central">Central</option>
+                                <option value="Eastern">Eastern</option>
+                                <option value="Nyanza">Nyanza</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="scoutSpecialization">Scouting Specialization</label>
+                            <input type="text" id="scoutSpecialization" class="form-control" placeholder="e.g., Youth Talent, Professional Players">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="scoutExperience">Scouting Experience</label>
+                            <textarea id="scoutExperience" class="form-control" rows="3" placeholder="Describe your scouting background..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <p class="form-note">
+                            Already have an account? <a href="login.html">Sign in</a>
+                        </p>
+                        <button type="submit" class="btn btn-primary">Create Scout Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+            <div class="footer-links">
+                <a href="#terms" class="footer-link">Terms</a>
+                <a href="#privacy" class="footer-link">Privacy</a>
+                <a href="#support" class="footer-link">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // TalantaScout Account Creation Script
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the account creation page
+            initAccountCreation();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        // Initialize account creation
+        function initAccountCreation() {
+            // Hide all forms initially
+            document.querySelectorAll('.form-container').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Set up role selection
+            const roleCards = document.querySelectorAll('.role-card');
+            
+            roleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all cards
+                    roleCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Show the corresponding form
+                    const role = this.getAttribute('data-role');
+                    showForm(role);
+                });
+            });
+        }
+
+        // Show the appropriate form based on role
+        function showForm(role) {
+            // Hide all forms
+            document.querySelectorAll('.form-container').forEach(form => {
+                form.style.display = 'none';
+            });
+            
+            // Show the selected form
+            const formId = `${role}Form`;
+            const form = document.getElementById(formId);
+            if (form) {
+                form.style.display = 'block';
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Player form submission
+            document.getElementById('playerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createAccount('player');
+            });
+            
+            // Coach form submission
+            document.getElementById('coachForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createAccount('coach');
+            });
+            
+            // Scout form submission
+            document.getElementById('scoutForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                createAccount('scout');
+            });
+            
+            // Close toast
+            document.getElementById('toastClose').addEventListener('click', function() {
+                document.getElementById('toast').classList.remove('show');
+            });
+        }
+
+        // Create account function
+        function createAccount(role) {
+            // Get form data
+            const formData = getFormData(role);
+            
+            // Validate form data
+            if (!validateForm(role, formData)) {
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            // For now, we'll simulate account creation
+            
+            // Show loading state
+            const submitButton = document.querySelector(`#${role}Form .btn-primary`);
+            const originalText = submitButton.textContent;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            submitButton.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Reset button
+                submitButton.innerHTML = originalText;
+                submitButton.disabled = false;
+                
+                // Show success message
+                showToast(`Successfully created ${role} account!`, 'success');
+                
+                // In a real application, you would redirect to the appropriate dashboard
+                console.log(`Creating ${role} account with data:`, formData);
+                
+                // For demo purposes, redirect to the appropriate dashboard
+                setTimeout(() => {
+                    switch(role) {
+                        case 'player':
+                            window.location.href = 'player dashdoard.html';
+                            break;
+                        case 'coach':
+                            window.location.href = 'coach dashboard.html';
+                            break;
+                        case 'scout':
+                            window.location.href = 'scout dashboard.html';
+                            break;
+                    }
+                }, 2000);
+            }, 1500);
+        }
+
+        // Get form data based on role
+        function getFormData(role) {
+            const formData = {};
+            
+            switch(role) {
+                case 'player':
+                    formData.firstName = document.getElementById('playerFirstName').value;
+                    formData.lastName = document.getElementById('playerLastName').value;
+                    formData.email = document.getElementById('playerEmail').value;
+                    formData.phone = document.getElementById('playerPhone').value;
+                    formData.password = document.getElementById('playerPassword').value;
+                    formData.position = document.getElementById('playerPosition').value;
+                    formData.age = document.getElementById('playerAge').value;
+                    formData.club = document.getElementById('playerClub').value;
+                    formData.bio = document.getElementById('playerBio').value;
+                    break;
+                    
+                case 'coach':
+                    formData.firstName = document.getElementById('coachFirstName').value;
+                    formData.lastName = document.getElementById('coachLastName').value;
+                    formData.email = document.getElementById('coachEmail').value;
+                    formData.phone = document.getElementById('coachPhone').value;
+                    formData.password = document.getElementById('coachPassword').value;
+                    formData.team = document.getElementById('coachTeam').value;
+                    formData.level = document.getElementById('coachLevel').value;
+                    formData.experience = document.getElementById('coachExperience').value;
+                    formData.specialization = document.getElementById('coachSpecialization').value;
+                    break;
+                    
+                case 'scout':
+                    formData.firstName = document.getElementById('scoutFirstName').value;
+                    formData.lastName = document.getElementById('scoutLastName').value;
+                    formData.email = document.getElementById('scoutEmail').value;
+                    formData.phone = document.getElementById('scoutPhone').value;
+                    formData.password = document.getElementById('scoutPassword').value;
+                    formData.organization = document.getElementById('scoutOrganization').value;
+                    formData.region = document.getElementById('scoutRegion').value;
+                    formData.specialization = document.getElementById('scoutSpecialization').value;
+                    formData.experience = document.getElementById('scoutExperience').value;
+                    break;
+            }
+            
+            return formData;
+        }
+
+        // Validate form data
+        function validateForm(role, formData) {
+            // Check for empty required fields
+            for (const [key, value] of Object.entries(formData)) {
+                if (!value && key !== 'club' && key !== 'bio' && key !== 'specialization' && key !== 'experience') {
+                    showToast(`Please fill in all required fields`, 'error');
+                    return false;
+                }
+            }
+            
+            // Check password confirmation
+            let password, confirmPassword;
+            
+            switch(role) {
+                case 'player':
+                    password = document.getElementById('playerPassword').value;
+                    confirmPassword = document.getElementById('playerConfirmPassword').value;
+                    break;
+                case 'coach':
+                    password = document.getElementById('coachPassword').value;
+                    confirmPassword = document.getElementById('coachConfirmPassword').value;
+                    break;
+                case 'scout':
+                    password = document.getElementById('scoutPassword').value;
+                    confirmPassword = document.getElementById('scoutConfirmPassword').value;
+                    break;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return false;
+            }
+            
+            // Check password strength
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters long', 'error');
+                return false;
+            }
+            
+            // Check email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(formData.email)) {
+                showToast('Please enter a valid email address', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = toast.querySelector('.toast-message');
+            
+            // Set message and type
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            
+            // Set icon based on type
+            switch(type) {
+                case 'success':
+                    toastIcon.className = 'toast-icon fas fa-check-circle';
+                    break;
+                case 'error':
+                    toastIcon.className = 'toast-icon fas fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    toastIcon.className = 'toast-icon fas fa-exclamation-triangle';
+                    break;
+                default:
+                    toastIcon.className = 'toast-icon fas fa-info-circle';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Events & Matches</title>
+    <link rel="stylesheet" href="../css/academy-events.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/academy-base.css">
+    <style>
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Events & Matches...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>ACADEMY DASHBOARD</h1>
+            <div class="package-badge premium">PREMIUM PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="academy.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="player academy.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Players</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy training.html" class="nav-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Training Programs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-coaches.html" class="nav-item">
+                        <i class="fas fa-whistle"></i>
+                        <span>Coaches</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="academy-events.html" class="nav-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events & Matches</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-reports.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Events & Matches</h2>
+                <p class="header-subtitle">Manage schedules, matches, and academy events</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="dashboardDate" value="2025-01-08">
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=AD" alt="Profile" class="profile-img">
+                        <span class="profile-name">Academy Director</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="academy-profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="academy-settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Events Content -->
+        <div class="dashboard-grid">
+            <!-- Calendar View -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Calendar View</h3>
+                    <span class="last-updated">January 2025</span>
+                </div>
+                <div class="section-content">
+                    <div class="events-calendar">
+                        <div class="calendar-header">
+                            <h4>January 2025</h4>
+                            <div class="calendar-nav">
+                                <button class="btn btn-secondary" id="prevMonth">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="btn btn-secondary" id="todayBtn">
+                                    Today
+                                </button>
+                                <button class="btn btn-secondary" id="nextMonth">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Calendar will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="dashboard-section full-width">
+                <div class="section-content">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Events</button>
+                        <button class="filter-tab" data-filter="matches">Matches</button>
+                        <button class="filter-tab" data-filter="training">Training</button>
+                        <button class="filter-tab" data-filter="meetings">Meetings</button>
+                        <button class="filter-tab" data-filter="tournaments">Tournaments</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Matches -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Upcoming Matches</h3>
+                    <a href="academy-matches.html" class="view-all">View All</a>
+                </div>
+                <div class="section-content">
+                    <div class="match-card">
+                        <div class="match-header">
+                            <span>U-16 Premier League</span>
+                            <span>Saturday, Jan 15</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <div class="team-logo">
+                                    <i class="fas fa-futbol"></i>
+                                </div>
+                                <div class="team-name">Talanta Academy</div>
+                            </div>
+                            <div class="match-score">vs</div>
+                            <div class="team">
+                                <div class="team-logo">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="team-name">City Strikers</div>
+                            </div>
+                        </div>
+                        <div class="match-status">
+                            <span class="status-badge status-upcoming">Upcoming</span>
+                            <p style="margin-top: var(--spacing-sm); color: var(--text-light);">
+                                3:00 PM • City Stadium
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="match-card" style="margin-top: var(--spacing-lg);">
+                        <div class="match-header">
+                            <span>U-14 Friendly</span>
+                            <span>Wednesday, Jan 18</span>
+                        </div>
+                        <div class="match-teams">
+                            <div class="team">
+                                <div class="team-logo">
+                                    <i class="fas fa-futbol"></i>
+                                </div>
+                                <div class="team-name">Talanta U-14</div>
+                            </div>
+                            <div class="match-score">2 - 1</div>
+                            <div class="team">
+                                <div class="team-logo">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="team-name">Youth United</div>
+                            </div>
+                        </div>
+                        <div class="match-status">
+                            <span class="status-badge status-completed">Completed</span>
+                            <p style="margin-top: var(--spacing-sm); color: var(--text-light);">
+                                Final Score • Academy Field
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Today's Schedule</h3>
+                    <span class="last-updated">Jan 8, 2025</span>
+                </div>
+                <div class="section-content">
+                    <div class="events-timeline">
+                        <div class="timeline-event">
+                            <div class="event-time">09:00 AM</div>
+                            <div class="event-details">
+                                <div class="event-title">U-12 Technical Training</div>
+                                <div class="event-description">Focus on ball control and passing • Field A</div>
+                            </div>
+                            <div class="event-actions">
+                                <button class="btn btn-secondary" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="timeline-event">
+                            <div class="event-time">11:00 AM</div>
+                            <div class="event-details">
+                                <div class="event-title">Coaches Meeting</div>
+                                <div class="event-description">Weekly progress review • Conference Room</div>
+                            </div>
+                            <div class="event-actions">
+                                <button class="btn btn-secondary" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="timeline-event">
+                            <div class="event-time">02:00 PM</div>
+                            <div class="event-details">
+                                <div class="event-title">U-16 Tactical Session</div>
+                                <div class="event-description">Defensive organization • Field B</div>
+                            </div>
+                            <div class="event-actions">
+                                <button class="btn btn-secondary" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Upcoming Events This Week</h3>
+                    <a href="academy-events-all.html" class="view-all">View All Events</a>
+                </div>
+                <div class="section-content">
+                    <div class="events-list">
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Youth Tournament Preparation</div>
+                                <div class="event-details">Team selection and strategy • All coaches</div>
+                            </div>
+                            <div class="event-date">Jan 10</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Medical Check-ups</div>
+                                <div class="event-details">Annual physical examinations • Medical Room</div>
+                            </div>
+                            <div class="event-date">Jan 11</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Parent-Teacher Meeting</div>
+                                <div class="event-details">Progress reports discussion • Main Hall</div>
+                            </div>
+                            <div class="event-date">Jan 12</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Scouting Day</div>
+                                <div class="event-details">Local talent identification • All fields</div>
+                            </div>
+                            <div class="event-date">Jan 13</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Event Button -->
+    <button class="add-event-btn" id="addEventBtn">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Event</h3>
+                <button class="btn btn-secondary" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label class="form-label">Event Title</label>
+                        <input type="text" class="form-control" id="eventTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Event Type</label>
+                        <select class="form-control" id="eventType" required>
+                            <option value="">Select type</option>
+                            <option value="training">Training Session</option>
+                            <option value="match">Match</option>
+                            <option value="meeting">Meeting</option>
+                            <option value="tournament">Tournament</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date & Time</label>
+                        <input type="datetime-local" class="form-control" id="eventDateTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" id="eventLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="eventDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Participants</label>
+                        <select class="form-control" id="eventParticipants" multiple>
+                            <option value="u12">U-12 Team</option>
+                            <option value="u14">U-14 Team</option>
+                            <option value="u16">U-16 Team</option>
+                            <option value="coaches">Coaches</option>
+                            <option value="all">All Academy</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" form="eventForm" class="btn btn-primary">Save Event</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/academy-common.js"></script>
+    <script src="../js/academy-events.js"></script>
+</body>
+</html>

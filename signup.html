@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - TalantaScout</title>
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for the new layout */
+        .auth-container {
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 0;
+        }
+        
+        .advantage-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: var(--spacing-xl, 32px);
+            border-radius: var(--border-radius-large);
+            color: var(--text-white);
+            height: fit-content;
+            margin: auto;
+            max-width: 350px;
+        }
+        
+        .advantage-section h2 {
+            margin-bottom: var(--spacing-lg, 24px);
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .advantage-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .advantage-list li {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md, 16px);
+            margin-bottom: var(--spacing-md, 16px);
+            padding: var(--spacing-sm, 8px);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .advantage-list li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .advantage-list i {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .auth-background {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--spacing-xl, 32px);
+            gap: var(--spacing-2xl, 48px);
+        }
+        
+        .subscription-preview {
+            max-width: 350px;
+            margin: 0;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+            
+            .auth-background {
+                flex-direction: row;
+                justify-content: space-around;
+                padding: var(--spacing-lg, 24px);
+                gap: var(--spacing-lg, 24px);
+            }
+            
+            .advantage-section, .subscription-preview {
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .auth-background {
+                flex-direction: column;
+                gap: var(--spacing-xl, 32px);
+            }
+            
+            .advantage-section, .subscription-preview {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Left Side: Advantage Section -->
+        <div class="auth-background">
+            <div class="advantage-section">
+                <h2>Why Join TalantaScout?</h2>
+                <ul class="advantage-list">
+                    <li><i class="fas fa-search"></i> Get Discovered by Top Scouts</li>
+                    <li><i class="fas fa-chart-line"></i> Track Your Performance Metrics</li>
+                    <li><i class="fas fa-users"></i> Connect with Coaches and Agents</li>
+                    <li><i class="fas fa-trophy"></i> Access Exclusive Training Resources</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Middle: Signup Form -->
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-futbol"></i>
+                    <span>TalantaScout</span>
+                </div>
+                <h1>Join TalantaScout</h1>
+                <p>Create your account and start your football journey today</p>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">I am a</label>
+                    <div class="input-group">
+                        <i class="fas fa-users"></i>
+                        <select id="role" name="role" required>
+                            <option value="">Select your role</option>
+                            <option value="player">Player</option>
+                            <option value="scout">Scout</option>
+                            <option value="coach">Coach</option>
+                            <option value="academy">Academy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Password strength</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="newsletter">
+                        <span class="checkmark"></span>
+                        Send me football tips and updates
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-large btn-full">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="btn btn-social btn-google">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button type="button" class="btn btn-social btn-facebook">
+                        <i class="fab fa-facebook"></i>
+                        Facebook
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="../html/login.html">Sign in here</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Side: Subscription Preview -->
+        <div class="auth-background">
+            <div class="subscription-preview">
+                <h3>Choose Your Path</h3>
+                <div class="preview-cards">
+                    <div class="preview-card" data-tier="basic">
+                        <h4>Basic</h4>
+                        <div class="price">KSh 100</div>
+                        <small>Start your journey</small>
+                    </div>
+                    <div class="preview-card" data-tier="bronze">
+                        <h4>Bronze</h4>
+                        <div class="price">KSh 500</div>
+                        <small>Enhanced features</small>
+                    </div>
+                </div>
+                <p>After signup, you can choose from 5 subscription tiers</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+</body>
+</html>

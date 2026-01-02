@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Subscription - TalantaScout</title>
+    <link rel="stylesheet" href="../css/subscription.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="subscription-container">
+        <div class="subscription-header">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+            <h1>Choose Your Path to Success</h1>
+            <p>Select the subscription plan that best fits your football journey</p>
+        </div>
+
+        <div class="currency-toggle">
+            <button class="currency-btn active" data-currency="ksh">KSH</button>
+            <button class="currency-btn" data-currency="usd">USD</button>
+        </div>
+
+        <div class="plans-grid" id="plansGrid">
+            <!-- Plans will be populated by JavaScript -->
+        </div>
+
+        <div class="subscription-footer">
+            <p>All plans include a 7-day free trial. No credit card required.</p>
+            <button class="btn btn-outline" id="skipTrial">
+                <i class="fas fa-arrow-right"></i>
+                Skip and continue with Basic
+            </button>
+        </div>
+    </div>
+
+    <script src="../js/subscription.js"></script>
+</body>
+</html>

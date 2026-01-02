@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Recruitment Pipeline</title>
+    <link rel="stylesheet" href="../css/training.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <style>
+        /* Additional styles specific to the recruitment pipeline */
+        .pipeline-stages {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+        
+        .pipeline-stages::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+        
+        .stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .stage-indicator {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .stage.active .stage-indicator {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .stage.completed .stage-indicator {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .stage-label {
+            font-size: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .player-recruitment-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .player-recruitment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-card-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .player-card-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .player-card-info h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .player-card-details {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .player-tag {
+            padding: 2px 8px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        .player-card-body {
+            padding: var(--spacing-md);
+        }
+        
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .player-stat {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        .player-stat-label {
+            color: var(--text-light);
+        }
+        
+        .player-stat-value {
+            font-weight: 600;
+        }
+        
+        .player-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .player-actions .btn {
+            flex: 1;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.8rem;
+        }
+        
+        .recruitment-filters {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .filter-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .recruitment-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .recommendation-form {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .club-logos {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-md);
+        }
+        
+        .club-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .club-logo.selected {
+            border-color: var(--primary-color);
+        }
+        
+        .scout-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        
+        .scout-card {
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .scout-card:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .scout-card.selected {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .scout-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .scout-info h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .scout-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .recommendation-preview {
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .preview-content {
+            line-height: 1.6;
+        }
+        
+        .recommendation-history {
+            margin-top: var(--spacing-xl);
+        }
+        
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--spacing-md);
+        }
+        
+        .history-table th, .history-table td {
+            padding: var(--spacing-sm) var(--spacing-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .history-table th {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #FFF3CD;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #D1ECF1;
+            color: #0C5460;
+        }
+        
+        .status-rejected {
+            background-color: #F8D7DA;
+            color: #721C24;
+        }
+        
+        .status-signed {
+            background-color: #D4EDDA;
+            color: #155724;
+        }
+        
+        @media (max-width: 768px) {
+            .pipeline-stages {
+                flex-wrap: wrap;
+                gap: var(--spacing-md);
+            }
+            
+            .stage {
+                flex: 0 0 calc(50% - var(--spacing-md));
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .recruitment-actions {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .player-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stage {
+                flex: 0 0 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Recruitment Pipeline...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>Coach Dashboard</h1>
+            <div class="package-badge premium">PREMIUM PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="coach-dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach-players.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>My Players</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach-training.html" class="nav-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Training Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach-matches.html" class="nav-item">
+                        <i class="fas fa-futbol"></i>
+                        <span>Match Analysis</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="coach-recruitment.html" class="nav-item">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Recruitment Pipeline</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach-achievements.html" class="nav-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach-settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Recruitment Pipeline</h2>
+                <p class="header-subtitle">Vet and recommend players to scouts and clubs</p>
+            </div>
+            <div class="header-actions">
+                <div class="player-selector">
+                    <i class="fas fa-user"></i>
+                    <select id="playerSelect">
+                        <option value="all">All Players</option>
+                        <option value="player1" selected>Brian Otieno</option>
+                        <option value="player2">Samuel Mwangi</option>
+                        <option value="player3">David Kamau</option>
+                        <option value="player4">James Omondi</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/2196F3/FFFFFF?text=CO" alt="Profile" class="profile-img">
+                        <span class="profile-name">Coach Otieno</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#profile" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Recruitment Pipeline Stages -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h3>Recruitment Pipeline</h3>
+                <span class="last-updated">Track player progression</span>
+            </div>
+            <div class="section-content">
+                <div class="pipeline-stages">
+                    <div class="stage completed">
+                        <div class="stage-indicator">1</div>
+                        <div class="stage-label">Player Identification</div>
+                    </div>
+                    <div class="stage completed">
+                        <div class="stage-indicator">2</div>
+                        <div class="stage-label">Performance Analysis</div>
+                    </div>
+                    <div class="stage active">
+                        <div class="stage-indicator">3</div>
+                        <div class="stage-label">Recommendation</div>
+                    </div>
+                    <div class="stage">
+                        <div class="stage-indicator">4</div>
+                        <div class="stage-label">Club Review</div>
+                    </div>
+                    <div class="stage">
+                        <div class="stage-indicator">5</div>
+                        <div class="stage-label">Contract Negotiation</div>
+                    </div>
+                </div>
+                
+                <div class="recruitment-filters">
+                    <div class="filter-group">
+                        <label for="positionFilter">Position</label>
+                        <select id="positionFilter">
+                            <option value="all">All Positions</option>
+                            <option value="forward">Forward</option>
+                            <option value="midfielder">Midfielder</option>
+                            <option value="defender">Defender</option>
+                            <option value="goalkeeper">Goalkeeper</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="potentialFilter">Potential</label>
+                        <select id="potentialFilter">
+                            <option value="all">All Potential</option>
+                            <option value="high">High Potential</option>
+                            <option value="medium">Medium Potential</option>
+                            <option value="low">Low Potential</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="ageFilter">Age Range</label>
+                        <select id="ageFilter">
+                            <option value="all">All Ages</option>
+                            <option value="u18">Under 18</option>
+                            <option value="18-23">18-23</option>
+                            <option value="24-30">24-30</option>
+                            <option value="30+">30+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="statusFilter">Recruitment Status</label>
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="not-recommended">Not Recommended</option>
+                            <option value="recommended">Recommended</option>
+                            <option value="under-review">Under Review</option>
+                            <option value="trial-offered">Trial Offered</option>
+                            <option value="signed">Signed</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="recruitment-actions">
+                    <button class="btn btn-primary" id="recommendPlayerBtn">
+                        <i class="fas fa-user-check"></i> Recommend Player
+                    </button>
+                    <button class="btn btn-secondary" id="exportDataBtn">
+                        <i class="fas fa-file-export"></i> Export Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Player Recommendations -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h3>Player Recommendations</h3>
+                <span class="last-updated">Players ready for recommendation</span>
+            </div>
+            <div class="section-content">
+                <div class="player-grid">
+                    <!-- Player Card 1 -->
+                    <div class="player-recruitment-card">
+                        <div class="player-card-header">
+                            <img src="https://via.placeholder.com/60x60/4CAF50/FFFFFF?text=BO" alt="Brian Otieno" class="player-card-photo">
+                            <div class="player-card-info">
+                                <h4>Brian Otieno</h4>
+                                <div class="player-card-details">
+                                    <span class="player-tag">Forward</span>
+                                    <span class="player-tag">22 years</span>
+                                    <span class="player-tag">High Potential</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="player-card-body">
+                            <div class="player-stats">
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Avg Rating</span>
+                                    <span class="player-stat-value">7.8</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Goals</span>
+                                    <span class="player-stat-value">8</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Assists</span>
+                                    <span class="player-stat-value">5</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Potential</span>
+                                    <span class="player-stat-value">8.2/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="btn btn-primary recommend-btn" data-player="brian-otieno">
+                                    <i class="fas fa-user-check"></i> Recommend
+                                </button>
+                                <button class="btn btn-secondary view-btn" data-player="brian-otieno">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Player Card 2 -->
+                    <div class="player-recruitment-card">
+                        <div class="player-card-header">
+                            <img src="https://via.placeholder.com/60x60/2196F3/FFFFFF?text=SM" alt="Samuel Mwangi" class="player-card-photo">
+                            <div class="player-card-info">
+                                <h4>Samuel Mwangi</h4>
+                                <div class="player-card-details">
+                                    <span class="player-tag">Midfielder</span>
+                                    <span class="player-tag">20 years</span>
+                                    <span class="player-tag">High Potential</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="player-card-body">
+                            <div class="player-stats">
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Avg Rating</span>
+                                    <span class="player-stat-value">7.5</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Goals</span>
+                                    <span class="player-stat-value">3</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Assists</span>
+                                    <span class="player-stat-value">8</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Potential</span>
+                                    <span class="player-stat-value">7.8/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="btn btn-primary recommend-btn" data-player="samuel-mwangi">
+                                    <i class="fas fa-user-check"></i> Recommend
+                                </button>
+                                <button class="btn btn-secondary view-btn" data-player="samuel-mwangi">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Player Card 3 -->
+                    <div class="player-recruitment-card">
+                        <div class="player-card-header">
+                            <img src="https://via.placeholder.com/60x60/FF9800/FFFFFF?text=DK" alt="David Kamau" class="player-card-photo">
+                            <div class="player-card-info">
+                                <h4>David Kamau</h4>
+                                <div class="player-card-details">
+                                    <span class="player-tag">Defender</span>
+                                    <span class="player-tag">24 years</span>
+                                    <span class="player-tag">Medium Potential</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="player-card-body">
+                            <div class="player-stats">
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Avg Rating</span>
+                                    <span class="player-stat-value">7.2</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Tackles/G</span>
+                                    <span class="player-stat-value">2.5</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Interceptions</span>
+                                    <span class="player-stat-value">3.1</span>
+                                </div>
+                                <div class="player-stat">
+                                    <span class="player-stat-label">Potential</span>
+                                    <span class="player-stat-value">6.5/10</span>
+                                </div>
+                            </div>
+                            <div class="player-actions">
+                                <button class="btn btn-primary recommend-btn" data-player="david-kamau">
+                                    <i class="fas fa-user-check"></i> Recommend
+                                </button>
+                                <button class="btn btn-secondary view-btn" data-player="david-kamau">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendation Form -->
+        <div class="dashboard-section" id="recommendationSection" style="display: none;">
+            <div class="section-header">
+                <h3>Player Recommendation</h3>
+                <span class="last-updated">Create recommendation for <span id="recommendedPlayerName">Player</span></span>
+            </div>
+            <div class="section-content">
+                <div class="recommendation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recommendationType">Recommendation Type</label>
+                            <select id="recommendationType">
+                                <option value="scout">To Scout</option>
+                                <option value="club">To Club</option>
+                                <option value="both">To Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recommendationPriority">Priority Level</label>
+                            <select id="recommendationPriority">
+                                <option value="high">High Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="low">Low Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recommendationMessage">Recommendation Message</label>
+                        <textarea id="recommendationMessage" rows="4" placeholder="Write a detailed recommendation highlighting the player's strengths, potential, and why they would be a good fit..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recommended Clubs</label>
+                        <div class="club-logos">
+                            <img src="https://via.placeholder.com/60x60/FF0000/FFFFFF?text=GM" alt="Gor Mahia" class="club-logo" data-club="gor-mahia">
+                            <img src="https://via.placeholder.com/60x60/0000FF/FFFFFF?text=AFC" alt="AFC Leopards" class="club-logo" data-club="afc-leopards">
+                            <img src="https://via.placeholder.com/60x60/008000/FFFFFF?text=TM" alt="Tusker FC" class="club-logo" data-club="tusker-fc">
+                            <img src="https://via.placeholder.com/60x60/FFFF00/000000?text=SS" alt="Sofapaka" class="club-logo" data-club="sofapaka">
+                            <img src="https://via.placeholder.com/60x60/800080/FFFFFF?text=KCB" alt="KCB FC" class="club-logo" data-club="kcb-fc">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recommended Scouts</label>
+                        <div class="scout-list">
+                            <div class="scout-card" data-scout="john-mwangi">
+                                <img src="https://via.placeholder.com/50x50/2196F3/FFFFFF?text=JM" alt="John Mwangi" class="scout-photo">
+                                <div class="scout-info">
+                                    <h4>John Mwangi</h4>
+                                    <p>Premier League Scout</p>
+                                </div>
+                            </div>
+                            <div class="scout-card" data-scout="sarah-kamau">
+                                <img src="https://via.placeholder.com/50x50/E91E63/FFFFFF?text=SK" alt="Sarah Kamau" class="scout-photo">
+                                <div class="scout-info">
+                                    <h4>Sarah Kamau</h4>
+                                    <p>International Scout</p>
+                                </div>
+                            </div>
+                            <div class="scout-card" data-scout="peter-odhiambo">
+                                <img src="https://via.placeholder.com/50x50/4CAF50/FFFFFF?text=PO" alt="Peter Odhiambo" class="scout-photo">
+                                <div class="scout-info">
+                                    <h4>Peter Odhiambo</h4>
+                                    <p>Local Talent Scout</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-preview">
+                        <div class="preview-header">
+                            <h4>Recommendation Preview</h4>
+                            <button class="btn btn-secondary" id="editPreviewBtn">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </div>
+                        <div class="preview-content" id="previewContent">
+                            <!-- Preview content will be generated here -->
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" id="cancelRecommendationBtn">Cancel</button>
+                        <button class="btn btn-primary" id="submitRecommendationBtn">Submit Recommendation</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendation History -->
+        <div class="dashboard-section">
+            <div class="section-header">
+                <h3>Recommendation History</h3>
+                <span class="last-updated">Track your previous recommendations</span>
+            </div>
+            <div class="section-content">
+                <div class="recommendation-history">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Recommended To</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <img src="https://via.placeholder.com/30x30/4CAF50/FFFFFF?text=BO" alt="Brian Otieno" style="width: 30px; height: 30px; border-radius: 50%;">
+                                        Brian Otieno
+                                    </div>
+                                </td>
+                                <td>Gor Mahia FC</td>
+                                <td>15 Mar 2025</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <img src="https://via.placeholder.com/30x30/2196F3/FFFFFF?text=SM" alt="Samuel Mwangi" style="width: 30px; height: 30px; border-radius: 50%;">
+                                        Samuel Mwangi
+                                    </div>
+                                </td>
+                                <td>John Mwangi (Scout)</td>
+                                <td>10 Mar 2025</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <img src="https://via.placeholder.com/30x30/FF9800/FFFFFF?text=DK" alt="David Kamau" style="width: 30px; height: 30px; border-radius: 50%;">
+                                        David Kamau
+                                    </div>
+                                </td>
+                                <td>AFC Leopards</td>
+                                <td>05 Mar 2025</td>
+                                <td><span class="status-badge status-rejected">Rejected</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <img src="https://via.placeholder.com/30x30/9C27B0/FFFFFF?text=JO" alt="James Omondi" style="width: 30px; height: 30px; border-radius: 50%;">
+                                        James Omondi
+                                    </div>
+                                </td>
+                                <td>Tusker FC</td>
+                                <td>28 Feb 2025</td>
+                                <td><span class="status-badge status-signed">Signed</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the recruitment pipeline
+            initRecruitmentPipeline();
+            
+            // Set up event listeners
+            setupRecruitmentEventListeners();
+        });
+
+        function initRecruitmentPipeline() {
+            console.log('Initializing Recruitment Pipeline...');
+            
+            // Hide loading overlay after a short delay
+            setTimeout(() => {
+                const morphOverlay = document.getElementById('morphOverlay');
+                if (morphOverlay) {
+                    morphOverlay.classList.add('hidden');
+                    setTimeout(() => {
+                        morphOverlay.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function setupRecruitmentEventListeners() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Profile dropdown
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            if (profileBtn && profileDropdown) {
+                profileBtn.addEventListener('click', function() {
+                    profileDropdown.classList.toggle('active');
+                    const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+                    profileBtn.setAttribute('aria-expanded', !expanded);
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.remove('active');
+                        profileBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // Recommend player buttons
+            const recommendButtons = document.querySelectorAll('.recommend-btn');
+            const recommendationSection = document.getElementById('recommendationSection');
+            const recommendedPlayerName = document.getElementById('recommendedPlayerName');
+            const cancelRecommendationBtn = document.getElementById('cancelRecommendationBtn');
+            
+            recommendButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const playerName = this.closest('.player-recruitment-card').querySelector('h4').textContent;
+                    recommendedPlayerName.textContent = playerName;
+                    recommendationSection.style.display = 'block';
+                    
+                    // Scroll to recommendation section
+                    recommendationSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Generate preview
+                    generateRecommendationPreview();
+                });
+            });
+            
+            if (cancelRecommendationBtn) {
+                cancelRecommendationBtn.addEventListener('click', function() {
+                    recommendationSection.style.display = 'none';
+                });
+            }
+            
+            // Club logo selection
+            const clubLogos = document.querySelectorAll('.club-logo');
+            clubLogos.forEach(logo => {
+                logo.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    generateRecommendationPreview();
+                });
+            });
+            
+            // Scout card selection
+            const scoutCards = document.querySelectorAll('.scout-card');
+            scoutCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('selected');
+                    generateRecommendationPreview();
+                });
+            });
+            
+            // Form inputs that should update preview
+            const recommendationType = document.getElementById('recommendationType');
+            const recommendationPriority = document.getElementById('recommendationPriority');
+            const recommendationMessage = document.getElementById('recommendationMessage');
+            
+            if (recommendationType) {
+                recommendationType.addEventListener('change', generateRecommendationPreview);
+            }
+            
+            if (recommendationPriority) {
+                recommendationPriority.addEventListener('change', generateRecommendationPreview);
+            }
+            
+            if (recommendationMessage) {
+                recommendationMessage.addEventListener('input', generateRecommendationPreview);
+            }
+            
+            // Submit recommendation
+            const submitRecommendationBtn = document.getElementById('submitRecommendationBtn');
+            if (submitRecommendationBtn) {
+                submitRecommendationBtn.addEventListener('click', submitRecommendation);
+            }
+            
+            // Edit preview button
+            const editPreviewBtn = document.getElementById('editPreviewBtn');
+            if (editPreviewBtn) {
+                editPreviewBtn.addEventListener('click', function() {
+                    recommendationMessage.focus();
+                });
+            }
+        }
+
+        function generateRecommendationPreview() {
+            const previewContent = document.getElementById('previewContent');
+            if (!previewContent) return;
+            
+            const playerName = document.getElementById('recommendedPlayerName').textContent;
+            const recommendationType = document.getElementById('recommendationType').value;
+            const priority = document.getElementById('recommendationPriority').value;
+            const message = document.getElementById('recommendationMessage').value || 'No message provided.';
+            
+            // Get selected clubs
+            const selectedClubs = Array.from(document.querySelectorAll('.club-logo.selected'))
+                .map(logo => logo.alt.replace(' logo', ''));
+            
+            // Get selected scouts
+            const selectedScouts = Array.from(document.querySelectorAll('.scout-card.selected'))
+                .map(card => card.querySelector('h4').textContent);
+            
+            let previewHTML = `
+                <p><strong>Player:</strong> ${playerName}</p>
+                <p><strong>Priority:</strong> <span style="text-transform: capitalize;">${priority}</span></p>
+                <p><strong>Recommendation Type:</strong> <span style="text-transform: capitalize;">${recommendationType}</span></p>
+            `;
+            
+            if (selectedClubs.length > 0 && (recommendationType === 'club' || recommendationType === 'both')) {
+                previewHTML += `<p><strong>Recommended Clubs:</strong> ${selectedClubs.join(', ')}</p>`;
+            }
+            
+            if (selectedScouts.length > 0 && (recommendationType === 'scout' || recommendationType === 'both')) {
+                previewHTML += `<p><strong>Recommended Scouts:</strong> ${selectedScouts.join(', ')}</p>`;
+            }
+            
+            previewHTML += `<p><strong>Message:</strong> ${message}</p>`;
+            
+            previewContent.innerHTML = previewHTML;
+        }
+
+        function submitRecommendation() {
+            const playerName = document.getElementById('recommendedPlayerName').textContent;
+            
+            // Show success notification
+            showNotification(`Recommendation for ${playerName} submitted successfully!`, 'success');
+            
+            // Hide the recommendation section
+            document.getElementById('recommendationSection').style.display = 'none';
+            
+            // Reset form
+            document.getElementById('recommendationMessage').value = '';
+            document.querySelectorAll('.club-logo.selected').forEach(logo => logo.classList.remove('selected'));
+            document.querySelectorAll('.scout-card.selected').forEach(card => card.classList.remove('selected'));
+            
+            // In a real application, you would send the data to a server here
+            console.log('Recommendation submitted:', {
+                player: playerName,
+                type: document.getElementById('recommendationType').value,
+                priority: document.getElementById('recommendationPriority').value,
+                message: document.getElementById('recommendationMessage').value,
+                clubs: Array.from(document.querySelectorAll('.club-logo.selected')).map(logo => logo.dataset.club),
+                scouts: Array.from(document.querySelectorAll('.scout-card.selected')).map(card => card.dataset.scout)
+            });
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.querySelector('.theme-icon');
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            themeIcon.className = newTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            
+            // Save theme preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        function showNotification(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastIcon = toast.querySelector('.toast-icon');
+            const toastMessage = toast.querySelector('.toast-message');
+            
+            // Set message and type
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            
+            // Set icon based on type
+            switch(type) {
+                case 'success':
+                    toastIcon.className = 'fas fa-check-circle toast-icon';
+                    break;
+                case 'error':
+                    toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+                    break;
+                case 'warning':
+                    toastIcon.className = 'fas fa-exclamation-triangle toast-icon';
+                    break;
+                default:
+                    toastIcon.className = 'fas fa-info-circle toast-icon';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 5000);
+        }
+
+        // Close toast when close button is clicked
+        const toastClose = document.getElementById('toastClose');
+        if (toastClose) {
+            toastClose.addEventListener('click', function() {
+                document.getElementById('toast').classList.remove('show');
+            });
+        }
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const themeIcon = document.querySelector('.theme-icon');
+            if (themeIcon) {
+                themeIcon.className = savedTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            }
+        }
+    </script>
+</body>
+</html>

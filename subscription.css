@@ -1,0 +1,342 @@
+/* Subscription Styles - TalantaScout */
+:root {
+    /* Primary Green Colors */
+    --primary-color: #1B5E20;
+    --primary-light: #4CAF50;
+    --primary-dark: #0D4E12;
+    --primary-gradient: linear-gradient(135deg, #1B5E20, #4CAF50);
+    
+    /* Accent Yellow Colors */
+    --accent-color: #FFC107;
+    --accent-light: #FFEB3B;
+    --accent-dark: #FF8F00;
+    --accent-gradient: linear-gradient(135deg, #FFC107, #FFEB3B);
+    
+    /* Text Colors */
+    --text-color: #1B5E20;
+    --text-light: #757575;
+    --text-dark: #0D4E12;
+    --text-white: #FFFFFF;
+    
+    /* Background Colors */
+    --background-color: #F8F9FA;
+    --background-light: #FFFFFF;
+    --background-dark: #E8F5E8;
+    
+    /* Status Colors */
+    --success-color: #4CAF50;
+    --warning-color: #FF9800;
+    --error-color: #F44336;
+    
+    /* Borders and Shadows */
+    --border-color: #E0E0E0;
+    --shadow: 0 4px 16px rgba(27, 94, 32, 0.15);
+    --shadow-hover: 0 8px 24px rgba(27, 94, 32, 0.2);
+    
+    /* Border Radius */
+    --border-radius: 8px;
+    --border-radius-large: 16px;
+    
+    /* Transitions */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: var(--background-color);
+    min-height: 100vh;
+}
+
+.subscription-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-2xl, 48px) var(--spacing-lg, 24px);
+}
+
+.subscription-header {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl, 48px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm, 8px);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-lg, 24px);
+}
+
+.logo i {
+    font-size: 2rem;
+    color: var(--accent-color);
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.subscription-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-md, 16px);
+}
+
+.subscription-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.currency-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-xl, 32px);
+    background: var(--background-light);
+    padding: var(--spacing-sm, 8px);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.currency-btn {
+    flex: 1;
+    padding: var(--spacing-sm, 8px) var(--spacing-md, 16px);
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.currency-btn.active {
+    background: var(--primary-gradient);
+    color: var(--text-white);
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg, 24px);
+    margin-bottom: var(--spacing-2xl, 48px);
+}
+
+.plan-card {
+    background: var(--background-light);
+    border-radius: var(--border-radius-large);
+    padding: var(--spacing-xl, 32px);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.plan-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.plan-card.featured {
+    border: 2px solid var(--accent-color);
+    transform: scale(1.05);
+}
+
+.plan-card.featured::before {
+    background: var(--accent-gradient);
+}
+
+.plan-card.featured:hover {
+    transform: scale(1.05) translateY(-8px);
+}
+
+.plan-badge {
+    position: absolute;
+    top: var(--spacing-md, 16px);
+    right: var(--spacing-md, 16px);
+    background: var(--accent-gradient);
+    color: var(--text-dark);
+    padding: var(--spacing-xs, 4px) var(--spacing-sm, 8px);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.plan-header {
+    margin-bottom: var(--spacing-lg, 24px);
+}
+
+.plan-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm, 8px);
+}
+
+.plan-description {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.plan-price {
+    margin-bottom: var(--spacing-lg, 24px);
+}
+
+.price-amount {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1;
+}
+
+.price-currency {
+    font-size: 1rem;
+    color: var(--text-light);
+    margin-left: 2px;
+}
+
+.price-period {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: var(--spacing-xl, 32px);
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 8px);
+    margin-bottom: var(--spacing-md, 16px);
+    color: var(--text-color);
+}
+
+.plan-features li i {
+    color: var(--success-color);
+    font-size: 0.9rem;
+}
+
+.plan-features li.disabled {
+    color: var(--text-light);
+}
+
+.plan-features li.disabled i {
+    color: var(--text-light);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm, 8px);
+    padding: var(--spacing-md, 16px) var(--spacing-lg, 24px);
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    width: 100%;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: var(--text-white);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.subscription-footer {
+    text-align: center;
+    padding-top: var(--spacing-xl, 32px);
+    border-top: 1px solid var(--border-color);
+}
+
+.subscription-footer p {
+    color: var(--text-light);
+    margin-bottom: var(--spacing-lg, 24px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .subscription-container {
+        padding: var(--spacing-xl, 32px) var(--spacing-md, 16px);
+    }
+    
+    .subscription-header h1 {
+        font-size: 2rem;
+    }
+    
+    .plans-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md, 16px);
+    }
+    
+    .plan-card.featured {
+        transform: none;
+    }
+    
+    .plan-card.featured:hover {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 480px) {
+    .subscription-header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .price-amount {
+        font-size: 2rem;
+    }
+    
+    .plan-card {
+        padding: var(--spacing-lg, 24px);
+    }
+}

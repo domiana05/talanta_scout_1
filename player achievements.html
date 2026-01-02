@@ -1,0 +1,424 @@
+<!-- Player Statistics Page -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Player Achievements</title>
+    <link rel="stylesheet" href="../css/player dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Player Statistics...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>Player achievements</h1>
+            <div class="package-badge basic">BASIC PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="../html/player dashdoard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/player profile.html" class="nav-item">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/player achievements.html" class="nav-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/player scout connect.html" class="nav-item">
+                        <i class="fas fa-search"></i>
+                        <span>Scout Connect</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/player settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Player Statistics</h2>
+                <p class="header-subtitle">Detailed performance metrics and analytics</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <select id="statsPeriod">
+                        <option value="season">Current Season</option>
+                        <option value="month">Last Month</option>
+                        <option value="week">Last Week</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/4CAF50/FFFFFF?text=BO" alt="Profile" class="profile-img">
+                        <span class="profile-name">Brian Otieno</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#profile" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Package Upgrade Notice -->
+        <div class="upgrade-notice">
+            <div class="upgrade-content">
+                <div class="upgrade-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="upgrade-text">
+                    <h3>Upgrade for advanced analytics!</h3>
+                    <p>Get detailed performance insights, trend analysis, and comparison tools with our premium packages.</p>
+                </div>
+                <button class="btn btn-primary upgrade-btn" id="upgradeBtn">
+                    <i class="fas fa-arrow-up"></i>
+                    Upgrade Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Overview Cards -->
+        <div class="overview-cards">
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-futbol"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Appearances</h3>
+                    <div class="amount" id="totalAppearances">45</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 8% from last season
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Goals</h3>
+                    <div class="amount" id="totalGoals">12</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 5% this season
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Assists</h3>
+                    <div class="amount" id="totalAssists">8</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 3% this season
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Minutes Played</h3>
+                    <div class="amount" id="totalMinutes">3,240</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 12% this season
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Content Grid -->
+        <div class="dashboard-grid">
+            <!-- Performance Metrics -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Performance Metrics</h3>
+                    <div class="basic-limitation">
+                        <i class="fas fa-eye"></i>
+                        <span>Basic View - Upgrade for detailed analytics</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-label">Pass Accuracy</div>
+                            <div class="metric-value">78%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Shot Accuracy</div>
+                            <div class="metric-value">65%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Tackle Success</div>
+                            <div class="metric-value">72%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Dribble Success</div>
+                            <div class="metric-value">68%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Aerial Duels Won</div>
+                            <div class="metric-value">55%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 55%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Cross Accuracy</div>
+                            <div class="metric-value">42%</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 42%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Season Statistics -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Season Statistics</h3>
+                    <span class="basic-badge">Current Season</span>
+                </div>
+                <div class="section-content">
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Competition</th>
+                                    <th>Matches</th>
+                                    <th>Goals</th>
+                                    <th>Assists</th>
+                                    <th>Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Kenyan Premier League</td>
+                                    <td>24</td>
+                                    <td>8</td>
+                                    <td>5</td>
+                                    <td>7.8</td>
+                                </tr>
+                                <tr>
+                                    <td>FKF Cup</td>
+                                    <td>5</td>
+                                    <td>3</td>
+                                    <td>2</td>
+                                    <td>8.2</td>
+                                </tr>
+                                <tr>
+                                    <td>Super Cup</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>8.5</td>
+                                </tr>
+                                <tr>
+                                    <td>Friendly Matches</td>
+                                    <td>4</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>6.9</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Trends -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Performance Trends</h3>
+                    <div class="basic-limitation">
+                        <i class="fas fa-lock"></i>
+                        <span>Upgrade to view trends</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="trend-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Upgrade to premium to view performance trends and analytics</p>
+                        <button class="btn btn-primary">Upgrade Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Stats -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Position Comparison</h3>
+                    <div class="basic-limitation">
+                        <i class="fas fa-lock"></i>
+                        <span>Upgrade to compare with other players</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="comparison-placeholder">
+                        <i class="fas fa-users"></i>
+                        <p>Compare your statistics with other players in your position</p>
+                        <button class="btn btn-primary">Upgrade to Unlock</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="modal-overlay" id="upgradeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Upgrade Your Package</h3>
+                <button class="close-modal" id="closeUpgradeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Unlock more features with our premium packages:</p>
+                <div class="upgrade-options">
+                    <div class="upgrade-option">
+                        <div class="package-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h4>Bronze Package</h4>
+                        <div class="price">KSh 100/month</div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Visibility boost</li>
+                            <li><i class="fas fa-check"></i> 5 messages/month</li>
+                            <li><i class="fas fa-check"></i> Curriculum access</li>
+                        </ul>
+                        <button class="btn btn-primary">Choose Bronze</button>
+                    </div>
+                    <div class="upgrade-option featured">
+                        <div class="package-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4>Silver Package</h4>
+                        <div class="price">KSh 500/month</div>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Video uploads</li>
+                            <li><i class="fas fa-check"></i> Unlimited messaging</li>
+                            <li><i class="fas fa-check"></i> Basic analytics</li>
+                        </ul>
+                        <button class="btn btn-primary">Choose Silver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../js/player achievements.js"></script>
+</body>
+</html>

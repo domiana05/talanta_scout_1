@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Academy Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            /* Primary Green Colors */
+            --primary-color: #1B5E20;
+            --primary-light: #4CAF50;
+            --primary-dark: #0D4E12;
+            --primary-gradient: linear-gradient(135deg, #1B5E20, #4CAF50);
+            
+            /* Accent Yellow Colors */
+            --accent-color: #FFC107;
+            --accent-light: #FFEB3B;
+            --accent-dark: #FF8F00;
+            --accent-gradient: linear-gradient(135deg, #FFC107, #FFEB3B);
+            
+            /* Kenyan Flag Inspired */
+            --kenyan-green: #006633;
+            --kenyan-yellow: #FFD700;
+            --kenyan-red: #CC0000;
+            --kenyan-black: #000000;
+            --kenyan-white: #FFFFFF;
+            
+            /* Status Colors */
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #F44336;
+            --info-color: #2196F3;
+            
+            /* Text Colors */
+            --text-color: #1B5E20;
+            --text-light: #757575;
+            --text-dark: #0D4E12;
+            --text-white: #FFFFFF;
+            
+            /* Background Colors */
+            --background-color: #F8F9FA;
+            --background-light: #FFFFFF;
+            --background-dark: #E8F5E8;
+            --bg-accent: #FFF8E1;
+            --bg-success: #E8F5E8;
+            --bg-warning: #FFF3E0;
+            --bg-error: #FFEBEE;
+            
+            /* Borders and Shadows */
+            --border-color: #E0E0E0;
+            --border-light: #F0F0F0;
+            --border-accent: var(--accent-color);
+            --shadow: 0 4px 16px rgba(27, 94, 32, 0.15);
+            --shadow-hover: 0 8px 24px rgba(27, 94, 32, 0.2);
+            --shadow-large: 0 12px 32px rgba(27, 94, 32, 0.25);
+            --shadow-yellow: 0 4px 16px rgba(255, 193, 7, 0.3);
+            
+            /* Border Radius */
+            --border-radius: 8px;
+            --border-radius-large: 16px;
+            --border-radius-small: 4px;
+            
+            /* Transitions */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+        }
+
+        /* Dark Theme Variables */
+        [data-theme="dark"] {
+            --text-color: #4CAF50;
+            --text-light: #BDBDBD;
+            --text-dark: #FFFFFF;
+            --background-color: #121212;
+            --background-light: #1E1E1E;
+            --background-dark: #0A0A0A;
+            --bg-accent: #2A2A2A;
+            --border-color: #333333;
+            --border-light: #404040;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-large: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, var(--background-light) 0%, var(--background-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 280px;
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--shadow-large);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-container {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--kenyan-yellow);
+        }
+
+        .nav-logo i {
+            font-size: 2rem;
+            color: var(--kenyan-yellow);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .module-heading {
+            padding: var(--spacing-lg);
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 193, 7, 0.1);
+        }
+
+        .module-heading h1 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 1px;
+        }
+
+        .package-badge {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow);
+        }
+
+        .package-badge.premium {
+            background: var(--accent-gradient);
+            color: var(--text-dark);
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            flex: 1;
+            padding: var(--spacing-md) 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            flex: 1;
+        }
+
+        .nav-menu li {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-lg);
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 193, 7, 0.2);
+            color: var(--kenyan-yellow);
+            transform: translateX(4px);
+        }
+
+        .nav-menu li.active .nav-item {
+            background: var(--accent-gradient);
+            color: var(--text-dark);
+            font-weight: 600;
+            box-shadow: inset 4px 0 0 var(--kenyan-yellow);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Logout Section */
+        .logout-section {
+            padding: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            width: 100%;
+            padding: var(--spacing-md);
+            background: transparent;
+            border: 2px solid var(--kenyan-yellow);
+            color: var(--kenyan-yellow);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: var(--kenyan-yellow);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-yellow);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            z-index: 1001;
+            background: var(--primary-color);
+            color: var(--text-white);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-sm);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--background-color);
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: var(--background-light);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left h2 {
+            color: var(--text-color);
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .header-subtitle {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .date-filter {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: var(--background-color);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .date-filter input {
+            border: none;
+            background: transparent;
+            color: var(--text-color);
+            font-family: inherit;
+        }
+
+        .theme-toggle {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            color: var(--text-white);
+            transform: scale(1.05);
+        }
+
+        .profile-container {
+            position: relative;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-large);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+            color: var(--text-color);
+        }
+
+        .profile-btn:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-large);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition-fast);
+            z-index: 1000;
+        }
+
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            color: var(--text-color);
+            text-decoration: none;
+            transition: var(--transition-fast);
+            border: none;
+            background: transparent;
+            width: 100%;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .dropdown-item:hover {
+            background: var(--background-color);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: var(--spacing-xs) 0;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-xl);
+        }
+
+        .dashboard-section {
+            background: var(--background-light);
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .dashboard-section.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--background-color);
+        }
+
+        .section-header h3 {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .last-updated {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .section-content {
+            padding: var(--spacing-lg);
+        }
+
+        /* Academy Stats */
+        .academy-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+        }
+
+        .stat-label {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Training Programs */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .program-card {
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .program-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .program-name {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .program-level {
+            font-size: 0.8rem;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            background: var(--bg-success);
+            color: var(--success-color);
+        }
+
+        .program-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .program-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Player Development */
+        .development-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .development-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+        }
+
+        .player-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .player-position {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .progress-container {
+            width: 100px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border-light);
+            border-radius: var(--border-radius-small);
+            overflow: hidden;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* Upcoming Events */
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .event-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+        }
+
+        .event-info .event-title {
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .event-info .event-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .event-date {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            font-family: inherit;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--accent-gradient);
+            color: var(--text-dark);
+            box-shadow: var(--shadow-yellow);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-large);
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            padding: var(--spacing-lg) var(--spacing-xl);
+            margin-top: auto;
+            border-top: 4px solid var(--kenyan-yellow);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-link {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--kenyan-yellow);
+        }
+
+        /* Loading Overlay */
+        .morph-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: var(--transition-slow);
+        }
+
+        .morph-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: var(--text-white);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--kenyan-yellow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--spacing-md);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .dashboard-header {
+                padding: var(--spacing-md);
+                flex-direction: column;
+                gap: var(--spacing-md);
+                align-items: stretch;
+            }
+            
+            .header-actions {
+                justify-content: space-between;
+            }
+            
+            .dashboard-grid {
+                margin: var(--spacing-md);
+            }
+            
+            .academy-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+            
+            .profile-btn .profile-name {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for keyboard navigation */
+        button:focus,
+        a:focus,
+        input:focus,
+        select:focus {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --border-color: #000000;
+                --text-light: #000000;
+                --shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Academy Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>ACADEMY DASHBOARD</h1>
+            <div class="package-badge premium">PREMIUM PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li class="active">
+                    <a href="academy.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="player academy.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>Players</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy training.html" class="nav-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Training Programs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-coaches.html" class="nav-item">
+                        <i class="fas fa-whistle"></i>
+                        <span>Coaches</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-events.html" class="nav-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events & Matches</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-reports.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="academy-settings.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Academy Dashboard</h2>
+                <p class="header-subtitle">Welcome back, Academy Director</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="dashboardDate" value="2025-01-08">
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=AD" alt="Profile" class="profile-img">
+                        <span class="profile-name">Academy Director</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="academy-profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="academy-settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Academy Overview -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Academy Overview</h3>
+                    <span class="last-updated">Updated: Today</span>
+                </div>
+                <div class="section-content">
+                    <div class="academy-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Players</span>
+                            <span class="stat-value">85</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Active Coaches</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Training Programs</span>
+                            <span class="stat-value">8</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Upcoming Events</span>
+                            <span class="stat-value">5</span>
+                        </div>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" id="viewAllStatsBtn">
+                            <i class="fas fa-chart-bar"></i> View Detailed Stats
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Programs -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Training Programs</h3>
+                    <a href="academy-training.html" class="view-all">View All</a>
+                </div>
+                <div class="section-content">
+                    <div class="program-grid">
+                        <div class="program-card">
+                            <div class="program-header">
+                                <span class="program-name">Youth Development</span>
+                                <span class="program-level">Beginner</span>
+                            </div>
+                            <div class="program-details">
+                                Focus on fundamental skills for players aged 8-12
+                            </div>
+                            <div class="program-stats">
+                                <span>25 Players</span>
+                                <span>3 Sessions/Week</span>
+                            </div>
+                        </div>
+                        <div class="program-card">
+                            <div class="program-header">
+                                <span class="program-name">Elite Performance</span>
+                                <span class="program-level">Advanced</span>
+                            </div>
+                            <div class="program-details">
+                                High-intensity training for competitive players
+                            </div>
+                            <div class="program-stats">
+                                <span>18 Players</span>
+                                <span>5 Sessions/Week</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Development -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Player Development Progress</h3>
+                    <a href="academy-players.html" class="view-all">View All Players</a>
+                </div>
+                <div class="section-content">
+                    <div class="development-list">
+                        <div class="development-item">
+                            <div class="player-avatar">BO</div>
+                            <div class="player-info">
+                                <div class="player-name">Brian Otieno</div>
+                                <div class="player-position">Forward, U-16 Elite</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                                <div class="progress-text">85% Complete</div>
+                            </div>
+                        </div>
+                        <div class="development-item">
+                            <div class="player-avatar">SM</div>
+                            <div class="player-info">
+                                <div class="player-name">Samuel Mwangi</div>
+                                <div class="player-position">Midfielder, U-14 Development</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 72%"></div>
+                                </div>
+                                <div class="progress-text">72% Complete</div>
+                            </div>
+                        </div>
+                        <div class="development-item">
+                            <div class="player-avatar">DK</div>
+                            <div class="player-info">
+                                <div class="player-name">David Kamau</div>
+                                <div class="player-position">Defender, U-18 Elite</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 91%"></div>
+                                </div>
+                                <div class="progress-text">91% Complete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Upcoming Events</h3>
+                    <a href="academy-events.html" class="view-all">View All Events</a>
+                </div>
+                <div class="section-content">
+                    <div class="events-list">
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Youth Tournament</div>
+                                <div class="event-details">U-14 & U-16 Teams • City Stadium</div>
+                            </div>
+                            <div class="event-date">Jan 15</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Coach Development Workshop</div>
+                                <div class="event-details">All Academy Coaches • Training Center</div>
+                            </div>
+                            <div class="event-date">Jan 18</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Parent-Teacher Meeting</div>
+                                <div class="event-details">Progress Review • Academy Hall</div>
+                            </div>
+                            <div class="event-date">Jan 22</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scout Connections -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Scout Connections</h3>
+                    <a href="academy-scouts.html" class="view-all">Manage Connections</a>
+                </div>
+                <div class="section-content">
+                    <div class="events-list">
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">Kenya Premier League Scouts</div>
+                                <div class="event-details">3 players recommended</div>
+                            </div>
+                            <div class="event-date">Active</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">National Team Scouts</div>
+                                <div class="event-details">U-17 talent identification</div>
+                            </div>
+                            <div class="event-date">Pending</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-info">
+                                <div class="event-title">European Scout Network</div>
+                                <div class="event-details">2 players under review</div>
+                            </div>
+                            <div class="event-date">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Academy Performance Metrics</h3>
+                    <span class="last-updated">This Month</span>
+                </div>
+                <div class="section-content">
+                    <div class="academy-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Player Retention Rate</span>
+                            <span class="stat-value">94%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Skill Improvement Avg</span>
+                            <span class="stat-value">+18%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Players to National Teams</span>
+                            <span class="stat-value">7</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Professional Contracts</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="generateReportBtn">
+                            <i class="fas fa-file-pdf"></i> Generate Monthly Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Academy Dashboard JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the dashboard
+            initAcademyDashboard();
+            
+            // Set up event listeners
+            setupAcademyEventListeners();
+        });
+
+        function initAcademyDashboard() {
+            console.log('Initializing Academy Dashboard...');
+            
+            // Load saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                const themeIcon = document.querySelector('.theme-icon');
+                if (themeIcon) {
+                    themeIcon.className = savedTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+                }
+            }
+            
+            // Hide loading overlay after a short delay
+            setTimeout(() => {
+                const morphOverlay = document.getElementById('morphOverlay');
+                if (morphOverlay) {
+                    morphOverlay.classList.add('hidden');
+                    setTimeout(() => {
+                        morphOverlay.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function setupAcademyEventListeners() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Profile dropdown
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            if (profileBtn && profileDropdown) {
+                profileBtn.addEventListener('click', function() {
+                    profileDropdown.classList.toggle('active');
+                    const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+                    profileBtn.setAttribute('aria-expanded', !expanded);
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.remove('active');
+                        profileBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // View all stats button
+            const viewAllStatsBtn = document.getElementById('viewAllStatsBtn');
+            if (viewAllStatsBtn) {
+                viewAllStatsBtn.addEventListener('click', function() {
+                    viewAllStats();
+                });
+            }
+            
+            // Generate report button
+            const generateReportBtn = document.getElementById('generateReportBtn');
+            if (generateReportBtn) {
+                generateReportBtn.addEventListener('click', function() {
+                    generateMonthlyReport();
+                });
+            }
+            
+            // Logout buttons
+            const logoutBtn = document.getElementById('logoutBtn');
+            const logoutDropdown = document.getElementById('logoutDropdown');
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    logout();
+                });
+            }
+            
+            if (logoutDropdown) {
+                logoutDropdown.addEventListener('click', function() {
+                    logout();
+                });
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            
+            const themeIcon = document.querySelector('.theme-icon');
+            if (themeIcon) {
+                themeIcon.className = newTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        function viewAllStats() {
+            console.log('Opening detailed academy statistics');
+            showToast('Opening detailed academy statistics', 'info');
+            
+            // In a real application, this would redirect to the detailed stats page
+            // or open a statistics modal
+        }
+
+        function generateMonthlyReport() {
+            console.log('Generating monthly academy report');
+            showToast('Generating monthly academy report...', 'info');
+            
+            // Simulate report generation
+            setTimeout(() => {
+                showToast('Monthly report generated successfully!', 'success');
+            }, 2000);
+        }
+
+        function logout() {
+            console.log('Logging out...');
+            showToast('Logging out...', 'info');
+            
+            // In a real application, this would clear authentication and redirect
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.querySelector('.toast-message');
+            const toastIcon = document.querySelector('.toast-icon');
+            
+            if (!toast || !toastMessage || !toastIcon) return;
+            
+            // Set message and icon based on type
+            toastMessage.textContent = message;
+            
+            let iconClass = '';
+            switch(type) {
+                case 'success':
+                    iconClass = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    iconClass = 'fas fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    iconClass = 'fas fa-exclamation-triangle';
+                    break;
+                default:
+                    iconClass = 'fas fa-info-circle';
+            }
+            
+            toastIcon.className = `toast-icon ${iconClass}`;
+            toast.className = `toast ${type}`;
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+            
+            // Close button
+            const toastClose = document.getElementById('toastClose');
+            if (toastClose) {
+                toastClose.addEventListener('click', function() {
+                    toast.classList.remove('show');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

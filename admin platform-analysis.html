@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Analysis - TalantaScout Admin</title>
+    <link rel="stylesheet" href="../css/admin dashboard.css">
+    <link rel="stylesheet" href="../css/admin platform-analysis.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>PLATFORM ANALYSIS</h1>
+            <div class="package-badge admin">ADMIN ACCESS</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="admin dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="user-management.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lobby.html" class="nav-item">
+                        <i class="fas fa-door-open"></i>
+                        <span>Lobby</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="subscription-control.html" class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Subscription Control</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="content-management.html" class="nav-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Content Management</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="#platform-analysis" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Platform Analysis</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="audit-logs.html" class="nav-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="support-moderation.html" class="nav-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Support & Moderation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="system-settings.html" class="nav-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Platform Analysis</h2>
+                <p class="header-subtitle">Comprehensive analytics and insights for platform performance</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-range-picker">
+                    <i class="fas fa-calendar-alt"></i>
+                    <select id="dateRange">
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d" selected>Last 30 Days</option>
+                        <option value="90d">Last 90 Days</option>
+                        <option value="1y">Last Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=SA" alt="Profile" class="profile-img">
+                        <span class="profile-name">Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#profile" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI Overview -->
+        <div class="kpi-overview">
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Active Users</h3>
+                    <div class="kpi-number">2,847</div>
+                    <div class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> 12.5% increase
+                    </div>
+                </div>
+                <button class="kpi-detail-btn" data-metric="active-users">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Content Views</h3>
+                    <div class="kpi-number">45,231</div>
+                    <div class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> 23.1% increase
+                    </div>
+                </div>
+                <button class="kpi-detail-btn" data-metric="content-views">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Revenue</h3>
+                    <div class="kpi-number">KSh 356,420</div>
+                    <div class="kpi-change positive">
+                        <i class="fas fa-arrow-up"></i> 18.7% growth
+                    </div>
+                </div>
+                <button class="kpi-detail-btn" data-metric="revenue">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="kpi-content">
+                    <h3>Engagement Rate</h3>
+                    <div class="kpi-number">68.3%</div>
+                    <div class="kpi-change negative">
+                        <i class="fas fa-arrow-down"></i> 2.1% decrease
+                    </div>
+                </div>
+                <button class="kpi-detail-btn" data-metric="engagement">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Tools -->
+        <div class="analysis-tools">
+            <div class="tools-left">
+                <div class="metric-selector">
+                    <label for="primaryMetric">Primary Metric:</label>
+                    <select id="primaryMetric">
+                        <option value="users">User Activity</option>
+                        <option value="content">Content Performance</option>
+                        <option value="revenue">Revenue Metrics</option>
+                        <option value="engagement">Engagement Rates</option>
+                    </select>
+                </div>
+                <div class="chart-type-selector">
+                    <label for="chartType">Chart Type:</label>
+                    <select id="chartType">
+                        <option value="line">Line Chart</option>
+                        <option value="bar">Bar Chart</option>
+                        <option value="area">Area Chart</option>
+                        <option value="pie">Pie Chart</option>
+                    </select>
+                </div>
+            </div>
+            <div class="tools-right">
+                <button class="btn btn-secondary" id="refreshData">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button class="btn btn-primary" id="generateReport">
+                    <i class="fas fa-file-pdf"></i> Generate Report
+                </button>
+                <button class="btn btn-secondary" id="exportData">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button class="btn btn-primary" id="comparePeriods">
+                    <i class="fas fa-balance-scale"></i> Compare Periods
+                </button>
+            </div>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- Main Chart -->
+            <div class="chart-section main-chart">
+                <div class="section-header">
+                    <h3 id="mainChartTitle">User Activity Overview</h3>
+                    <div class="chart-controls">
+                        <button class="btn btn-secondary chart-zoom" data-zoom="in">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <button class="btn btn-secondary chart-zoom" data-zoom="out">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                        <button class="btn btn-secondary" id="resetZoom">
+                            <i class="fas fa-expand"></i> Reset
+                        </button>
+                        <button class="btn btn-primary" id="fullscreenChart">
+                            <i class="fas fa-expand-arrows-alt"></i> Fullscreen
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <div class="chart" id="mainAnalyticsChart">
+                            <!-- Main chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Charts -->
+            <div class="chart-section">
+                <div class="section-header">
+                    <h3>User Demographics</h3>
+                    <button class="btn btn-secondary" id="refreshDemographics">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <div class="chart" id="demographicsChart">
+                            <!-- Demographics chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="section-header">
+                    <h3>Content Performance</h3>
+                    <button class="btn btn-secondary" id="refreshContentPerformance">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <div class="chart" id="contentPerformanceChart">
+                            <!-- Content performance chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="section-header">
+                    <h3>Revenue Sources</h3>
+                    <button class="btn btn-secondary" id="refreshRevenueSources">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="chart-container">
+                        <div class="chart" id="revenueSourcesChart">
+                            <!-- Revenue sources chart will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights & Recommendations -->
+        <div class="insights-section">
+            <div class="section-header">
+                <h3>AI-Powered Insights & Recommendations</h3>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refreshInsights">
+                        <i class="fas fa-sync-alt"></i> Refresh Insights
+                    </button>
+                    <button class="btn btn-primary" id="generateInsights">
+                        <i class="fas fa-brain"></i> Generate New Insights
+                    </button>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="insights-grid">
+                    <div class="insight-card positive">
+                        <div class="insight-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Growth Opportunity</h4>
+                            <p>User engagement peaks between 6-9 PM. Consider scheduling live sessions during these hours.</p>
+                            <div class="insight-meta">
+                                <span class="confidence">92% confidence</span>
+                                <span class="impact">High impact</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary apply-insight" data-insight="peak-hours">
+                            Apply
+                        </button>
+                    </div>
+                    <div class="insight-card warning">
+                        <div class="insight-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Attention Required</h4>
+                            <p>30% drop in new user registrations from mobile devices. Check mobile app performance.</p>
+                            <div class="insight-meta">
+                                <span class="confidence">87% confidence</span>
+                                <span class="impact">Medium impact</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary investigate-insight" data-insight="mobile-drop">
+                            Investigate
+                        </button>
+                    </div>
+                    <div class="insight-card info">
+                        <div class="insight-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Optimization Suggestion</h4>
+                            <p>Users who watch training videos are 3x more likely to upgrade. Consider promoting videos to free users.</p>
+                            <div class="insight-meta">
+                                <span class="confidence">95% confidence</span>
+                                <span class="impact">High impact</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary implement-insight" data-insight="video-promotion">
+                            Implement
+                        </button>
+                    </div>
+                    <div class="insight-card success">
+                        <div class="insight-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="insight-content">
+                            <h4>Positive Trend</h4>
+                            <p>Gold package subscriptions increased by 45% after adding live coaching sessions.</p>
+                            <div class="insight-meta">
+                                <span class="confidence">89% confidence</span>
+                                <span class="impact">High impact</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary analyze-trend" data-insight="gold-growth">
+                            Analyze
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Metrics -->
+        <div class="realtime-section">
+            <div class="section-header">
+                <h3>Real-time Platform Metrics</h3>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="toggleRealtime">
+                        <i class="fas fa-play"></i> Start Live Updates
+                    </button>
+                    <button class="btn btn-primary" id="downloadMetrics">
+                        <i class="fas fa-download"></i> Download Snapshot
+                    </button>
+                </div>
+            </div>
+            <div class="section-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>Current Online Users</h4>
+                            <span class="metric-live-indicator active"></span>
+                        </div>
+                        <div class="metric-value" id="currentOnlineUsers">324</div>
+                        <div class="metric-trend positive">
+                            <i class="fas fa-arrow-up"></i> 12 online now
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>Active Sessions</h4>
+                            <span class="metric-live-indicator active"></span>
+                        </div>
+                        <div class="metric-value" id="activeSessions">187</div>
+                        <div class="metric-trend positive">
+                            <i class="fas fa-arrow-up"></i> 8 new sessions
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>Content Uploads (Today)</h4>
+                            <span class="metric-live-indicator"></span>
+                        </div>
+                        <div class="metric-value" id="todayUploads">23</div>
+                        <div class="metric-trend positive">
+                            <i class="fas fa-arrow-up"></i> 3 this hour
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h4>API Requests (Last 5min)</h4>
+                            <span class="metric-live-indicator active"></span>
+                        </div>
+                        <div class="metric-value" id="apiRequests">1,245</div>
+                        <div class="metric-trend negative">
+                            <i class="fas fa-arrow-down"></i> 45 requests
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Date Range Modal -->
+    <div class="modal-overlay" id="customDateModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Custom Date Range</h3>
+                <button class="close-modal" id="closeCustomDateModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="customDateForm">
+                    <div class="form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate" name="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate" name="endDate" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelCustomDate">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Apply Range</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Chart Modal -->
+    <div class="modal-overlay fullscreen-modal" id="fullscreenChartModal">
+        <div class="modal fullscreen">
+            <div class="modal-header">
+                <h3 id="fullscreenChartTitle">Analytics Chart</h3>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="printChart">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-secondary" id="downloadChart">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="close-modal" id="closeFullscreenChart">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="fullscreen-chart-container">
+                    <div class="chart" id="fullscreenChartContent">
+                        <!-- Fullscreen chart will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Generation Modal -->
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Generate Analytics Report</h3>
+                <button class="close-modal" id="closeReportModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label for="reportType">Report Type</label>
+                        <select id="reportType" name="reportType" required>
+                            <option value="comprehensive">Comprehensive Analysis</option>
+                            <option value="user-activity">User Activity Report</option>
+                            <option value="content-performance">Content Performance</option>
+                            <option value="revenue-analysis">Revenue Analysis</option>
+                            <option value="engagement-metrics">Engagement Metrics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportFormat">Format</label>
+                        <select id="reportFormat" name="reportFormat" required>
+                            <option value="pdf">PDF Document</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="csv">CSV Data</option>
+                            <option value="presentation">Presentation Slides</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportSections">Include Sections</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sections" value="executive-summary" checked>
+                                Executive Summary
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sections" value="kpi-overview" checked>
+                                KPI Overview
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sections" value="charts-graphs" checked>
+                                Charts & Graphs
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sections" value="insights" checked>
+                                AI Insights
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="sections" value="recommendations">
+                                Recommendations
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelReport">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../js/admin dashboard.js"></script>
+    <script src="../js/admin platform-analysis.js"></script>
+</body>
+</html>

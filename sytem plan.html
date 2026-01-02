@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Role - TalantaScout</title>
+    <link rel="stylesheet" href="../css/system plan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="selection-container">
+        <div class="selection-header">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-step completed">
+                    <span>1</span>
+                    <label>Sign Up</label>
+                </div>
+                <div class="progress-step completed">
+                    <span>2</span>
+                    <label>Choose Plan</label>
+                </div>
+                <div class="progress-step active">
+                    <span>3</span>
+                    <label>Setup Profile</label>
+                </div>
+                <div class="progress-step">
+                    <span>4</span>
+                    <label>Dashboard</label>
+                </div>
+            </div>
+            <h1>Complete Your Profile Setup</h1>
+            <p>Tell us more about yourself to personalize your experience</p>
+        </div>
+
+        <div class="selection-content">
+            <div class="role-selection">
+                <h2>Select Your Primary Role</h2>
+                <p>Choose how you'll primarily use TalantaScout</p>
+                
+                <div class="roles-grid">
+                    <!-- Player Role -->
+                    <div class="role-option" data-role="player">
+                        <div class="role-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Player</h3>
+                            <p>Showcase your skills, track progress, and connect with scouts</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Skill tracking</li>
+                                <li><i class="fas fa-check"></i> Video portfolio</li>
+                                <li><i class="fas fa-check"></i> Scout connections</li>
+                            </ul>
+                        </div>
+                        <div class="role-select">
+                            <button class="btn btn-outline select-role" data-role="player">Select Player</button>
+                        </div>
+                    </div>
+
+                    <!-- Scout Role -->
+                    <div class="role-option" data-role="scout">
+                        <div class="role-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Scout</h3>
+                            <p>Discover talent, evaluate players, and build your network</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Advanced search</li>
+                                <li><i class="fas fa-check"></i> Player database</li>
+                                <li><i class="fas fa-check"></i> Evaluation tools</li>
+                            </ul>
+                        </div>
+                        <div class="role-select">
+                            <button class="btn btn-outline select-role" data-role="scout">Select Scout</button>
+                        </div>
+                    </div>
+
+                    <!-- Coach Role -->
+                    <div class="role-option" data-role="coach">
+                        <div class="role-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Coach</h3>
+                            <p>Develop players, create training plans, and track progress</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Training programs</li>
+                                <li><i class="fas fa-check"></i> Performance analytics</li>
+                                <li><i class="fas fa-check"></i> Player management</li>
+                            </ul>
+                        </div>
+                        <div class="role-select">
+                            <button class="btn btn-outline select-role" data-role="coach">Select Coach</button>
+                        </div>
+                    </div>
+
+                    <!-- Academy Role -->
+                    <div class="role-option" data-role="academy">
+                        <div class="role-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="role-info">
+                            <h3>Academy</h3>
+                            <p>Manage your academy, recruit talent, and organize events</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Team management</li>
+                                <li><i class="fas fa-check"></i> Recruitment tools</li>
+                                <li><i class="fas fa-check"></i> Event organization</li>
+                            </ul>
+                        </div>
+                        <div class="role-select">
+                            <button class="btn btn-outline select-role" data-role="academy">Select Academy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Setup Form (Initially Hidden) -->
+            <div class="profile-setup" id="profileSetup" style="display: none;">
+                <h2>Complete Your <span id="profileRole">Player</span> Profile</h2>
+                <form id="profileForm">
+                    <div id="playerFields">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="position">Primary Position</label>
+                                <select id="position" name="position">
+                                    <option value="">Select Position</option>
+                                    <option value="goalkeeper">Goalkeeper</option>
+                                    <option value="defender">Defender</option>
+                                    <option value="midfielder">Midfielder</option>
+                                    <option value="forward">Forward</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="foot">Preferred Foot</label>
+                                <select id="foot" name="foot">
+                                    <option value="">Select Foot</option>
+                                    <option value="right">Right</option>
+                                    <option value="left">Left</option>
+                                    <option value="both">Both</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Football Experience</label>
+                            <select id="experience" name="experience">
+                                <option value="">Select Experience Level</option>
+                                <option value="beginner">Beginner (0-1 years)</option>
+                                <option value="amateur">Amateur (1-3 years)</option>
+                                <option value="semi-pro">Semi-Pro (3-5 years)</option>
+                                <option value="professional">Professional (5+ years)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="scoutFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="organization">Organization</label>
+                            <input type="text" id="organization" name="organization" placeholder="e.g., Gor Mahia FC, National Team">
+                        </div>
+                        <div class="form-group">
+                            <label for="specialization">Scouting Specialization</label>
+                            <select id="specialization" name="specialization">
+                                <option value="">Select Specialization</option>
+                                <option value="youth">Youth Talent</option>
+                                <option value="professional">Professional</option>
+                                <option value="international">International</option>
+                                <option value="academy">Academy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="coachFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="coachOrganization">Organization</label>
+                            <input type="text" id="coachOrganization" name="coachOrganization" placeholder="e.g., Mathare United, School Team">
+                        </div>
+                        <div class="form-group">
+                            <label for="coachingLevel">Coaching Level</label>
+                            <select id="coachingLevel" name="coachingLevel">
+                                <option value="">Select Coaching Level</option>
+                                <option value="youth">Youth Coach</option>
+                                <option value="academy">Academy Coach</option>
+                                <option value="professional">Professional Coach</option>
+                                <option value="fitness">Fitness Coach</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="academyFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="academyName">Academy Name</label>
+                            <input type="text" id="academyName" name="academyName" placeholder="Enter academy name">
+                        </div>
+                        <div class="form-group">
+                            <label for="academyType">Academy Type</label>
+                            <select id="academyType" name="academyType">
+                                <option value="">Select Academy Type</option>
+                                <option value="youth">Youth Development</option>
+                                <option value="professional">Professional Academy</option>
+                                <option value="school">School Program</option>
+                                <option value="community">Community Academy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Common Fields for All Roles -->
+                    <div class="form-group">
+                        <label for="bio">Bio/Description</label>
+                        <textarea id="bio" name="bio" placeholder="Tell us about your football journey..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="e.g., Nairobi, Mombasa, Eldoret">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+254 XXX XXX XXX">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="backToRoles">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Roles
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i>
+                            Complete Setup & Go to Dashboard
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/system plan.js"></script>
+</body>
+</html>

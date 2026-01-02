@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Scout Profile</title>
+    <link rel="stylesheet" href="../css/training.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <style>
+        /* Profile-specific styles */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+        }
+        
+        .profile-header {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            align-items: flex-start;
+        }
+        
+        .profile-image-container {
+            position: relative;
+        }
+        
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-verification {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--success-color);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .profile-info {
+            flex: 1;
+        }
+        
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+        }
+        
+        .profile-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+        
+        .profile-badges {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .profile-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .profile-stat {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .profile-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .profile-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .profile-section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .profile-section-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .profile-bio {
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+        
+        .profile-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .skill-item {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .skill-level {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+        
+        .profile-experience {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        
+        .experience-item {
+            display: flex;
+            gap: var(--spacing-md);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .experience-date {
+            min-width: 120px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .experience-content {
+            flex: 1;
+        }
+        
+        .experience-title {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+        }
+        
+        .experience-organization {
+            color: var(--text-light);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .experience-description {
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+        
+        .profile-certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .certification-item {
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-md);
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: flex-start;
+        }
+        
+        .certification-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .certification-content {
+            flex: 1;
+        }
+        
+        .certification-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--text-color);
+        }
+        
+        .certification-issuer {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .certification-date {
+            font-size: 0.8rem;
+            color: var(--text-lighter);
+        }
+        
+        .profile-contact {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .contact-item {
+            display: flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            background: var(--background-color);
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+        }
+        
+        .contact-details {
+            flex: 1;
+        }
+        
+        .contact-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 2px;
+        }
+        
+        .contact-value {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .experience-item {
+                flex-direction: column;
+            }
+            
+            .experience-date {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Scout Profile...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>Scout Dashboard</h1>
+            <div class="package-badge premium">PRO SCOUT PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                 <li class="active">
+                    <a href="../html/scout dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/scout player database.html" class="nav-item">
+                        <i class="fas fa-database"></i>
+                        <span>Player Database</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/scout watchlist.html" class="nav-item">
+                        <i class="fas fa-binoculars"></i>
+                        <span>My Watchlist</span>
+                    </a>
+                <li>
+                    <a href="../html/scout setting.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Scout Profile</h2>
+                <p class="header-subtitle">Professional profile and scouting credentials</p>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/2196F3/FFFFFF?text=SK" alt="Profile" class="profile-img">
+                        <span class="profile-name">Scout Kamau</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="scout-profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="scout-settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Profile Content -->
+        <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-image-container">
+                    <img src="https://via.placeholder.com/180x180/2196F3/FFFFFF?text=SK" alt="Scout Kamau" class="profile-image">
+                    <div class="profile-verification">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <h1 class="profile-name">Scout Kamau</h1>
+                    <div class="profile-title">Senior Football Scout & Talent Analyst</div>
+                    <div class="profile-badges">
+                        <span class="profile-badge">FIFA Certified</span>
+                        <span class="profile-badge">CAF Licensed</span>
+                        <span class="profile-badge">10+ Years Experience</span>
+                        <span class="profile-badge">East Africa Specialist</span>
+                    </div>
+                    <p class="profile-bio">
+                        Passionate football scout with over a decade of experience identifying and developing talent across East Africa. 
+                        Specializing in youth development and player progression pathways. Committed to discovering the next generation 
+                        of Kenyan football stars and providing them with opportunities to showcase their abilities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile Stats -->
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <div class="profile-stat-value">12</div>
+                    <div class="profile-stat-label">Years Experience</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">47</div>
+                    <div class="profile-stat-label">Players Scouted</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">28</div>
+                    <div class="profile-stat-label">Professional Signings</div>
+                </div>
+                <div class="profile-stat">
+                    <div class="profile-stat-value">5</div>
+                    <div class="profile-stat-label">National Team Players</div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">About Me</h3>
+                    <div class="profile-section-actions">
+                        <button class="btn btn-secondary" id="editAboutBtn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-bio">
+                    <p>
+                        I am a dedicated football scout with a keen eye for talent and a passion for developing the next generation 
+                        of football stars. My journey in scouting began over 12 years ago after my own playing career was cut short 
+                        by injury. Since then, I've dedicated myself to identifying and nurturing raw talent across Kenya and East Africa.
+                    </p>
+                    <p>
+                        My scouting philosophy centers on identifying not just technical ability, but also character, mental toughness, 
+                        and potential for growth. I believe that the best players aren't always the most technically gifted, but those 
+                        with the right attitude, work ethic, and capacity for development.
+                    </p>
+                    <p>
+                        Over the years, I've built an extensive network of contacts across Kenyan football, from grassroots academies 
+                        to top-tier clubs. This network allows me to identify promising players at the earliest stages of their development 
+                        and track their progress over time.
+                    </p>
+                    <p>
+                        My proudest achievements include discovering Brian Otieno at a local tournament in Kisumu and facilitating his 
+                        move to Gor Mahia FC, where he has developed into one of the most promising forwards in the Kenyan Premier League.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Scouting Skills & Expertise</h3>
+                    <div class="profile-section-actions">
+                        <button class="btn btn-secondary" id="editSkillsBtn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-skills">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Talent Identification</span>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Player Analysis</span>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Youth Development</span>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Data Analysis</span>
+                            <span class="skill-level">Advanced</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Report Writing</span>
+                            <span class="skill-level">Expert</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Negotiation</span>
+                            <span class="skill-level">Intermediate</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience Section -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Professional Experience</h3>
+                    <div class="profile-section-actions">
+                        <button class="btn btn-secondary" id="addExperienceBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-experience">
+                    <div class="experience-item">
+                        <div class="experience-date">2020 - Present</div>
+                        <div class="experience-content">
+                            <div class="experience-title">Senior Scout & Talent Analyst</div>
+                            <div class="experience-organization">TalantaScout Pro Network</div>
+                            <div class="experience-description">
+                                Lead scout responsible for identifying and evaluating talent across East Africa. 
+                                Develop comprehensive player profiles and scouting reports for professional clubs. 
+                                Mentor junior scouts and contribute to talent development programs.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-date">2016 - 2020</div>
+                        <div class="experience-content">
+                            <div class="experience-title">Regional Scout</div>
+                            <div class="experience-organization">Kenyan Premier League Scouting Network</div>
+                            <div class="experience-description">
+                                Covered Western Kenya region, identifying promising players for top-tier Kenyan clubs. 
+                                Organized regional talent identification camps and maintained player database for the league.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-date">2012 - 2016</div>
+                        <div class="experience-content">
+                            <div class="experience-title">Youth Development Scout</div>
+                            <div class="experience-organization">Football Kenya Federation</div>
+                            <div class="experience-description">
+                                Focused on identifying talent for national youth teams. Worked with academies and schools 
+                                to develop player pathways. Contributed to the establishment of regional development centers.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications Section -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Certifications & Training</h3>
+                    <div class="profile-section-actions">
+                        <button class="btn btn-secondary" id="addCertificationBtn">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-certifications">
+                    <div class="certification-item">
+                        <div class="certification-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="certification-content">
+                            <div class="certification-name">FIFA Talent Scout Certificate</div>
+                            <div class="certification-issuer">FIFA - Football's World Governing Body</div>
+                            <div class="certification-date">Issued: 2019 | Expires: 2024</div>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="certification-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="certification-content">
+                            <div class="certification-name">CAF Scout License - Category A</div>
+                            <div class="certification-issuer">Confederation of African Football</div>
+                            <div class="certification-date">Issued: 2018 | Expires: 2023</div>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="certification-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="certification-content">
+                            <div class="certification-name">Advanced Player Analysis Certification</div>
+                            <div class="certification-issuer">International Sports Analysis Institute</div>
+                            <div class="certification-date">Issued: 2020 | No Expiration</div>
+                        </div>
+                    </div>
+                    <div class="certification-item">
+                        <div class="certification-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="certification-content">
+                            <div class="certification-name">Youth Development Specialist</div>
+                            <div class="certification-issuer">African Football Development Academy</div>
+                            <div class="certification-date">Issued: 2017 | No Expiration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="profile-section">
+                <div class="profile-section-header">
+                    <h3 class="profile-section-title">Contact Information</h3>
+                    <div class="profile-section-actions">
+                        <button class="btn btn-secondary" id="editContactBtn">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+                </div>
+                <div class="profile-contact">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">scout.kamau@talentascout.co.ke</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">+254 712 345 678</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-label">Location</div>
+                            <div class="contact-value">Nairobi, Kenya</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="contact-details">
+                            <div class="contact-label">Region Coverage</div>
+                            <div class="contact-value">East Africa (Kenya, Uganda, Tanzania)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Actions -->
+            <div class="profile-actions">
+                <button class="btn btn-primary" id="downloadProfileBtn">
+                    <i class="fas fa-download"></i> Download Profile PDF
+                </button>
+                <button class="btn btn-secondary" id="shareProfileBtn">
+                    <i class="fas fa-share-alt"></i> Share Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // Scout Profile JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the profile page
+            initScoutProfile();
+            
+            // Set up event listeners
+            setupProfileEventListeners();
+        });
+
+        function initScoutProfile() {
+            console.log('Initializing Scout Profile...');
+            
+            // Hide loading overlay after a short delay
+            setTimeout(() => {
+                const morphOverlay = document.getElementById('morphOverlay');
+                if (morphOverlay) {
+                    morphOverlay.classList.add('hidden');
+                    setTimeout(() => {
+                        morphOverlay.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function setupProfileEventListeners() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Profile dropdown
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            if (profileBtn && profileDropdown) {
+                profileBtn.addEventListener('click', function() {
+                    profileDropdown.classList.toggle('active');
+                    const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+                    profileBtn.setAttribute('aria-expanded', !expanded);
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.remove('active');
+                        profileBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // Edit buttons
+            const editButtons = [
+                'editAboutBtn', 'editSkillsBtn', 'editContactBtn'
+            ];
+            
+            editButtons.forEach(buttonId => {
+                const button = document.getElementById(buttonId);
+                if (button) {
+                    button.addEventListener('click', function() {
+                        showToast('Edit feature coming soon', 'info');
+                    });
+                }
+            });
+            
+            // Add buttons
+            const addButtons = [
+                'addExperienceBtn', 'addCertificationBtn'
+            ];
+            
+            addButtons.forEach(buttonId => {
+                const button = document.getElementById(buttonId);
+                if (button) {
+                    button.addEventListener('click', function() {
+                        showToast('Add feature coming soon', 'info');
+                    });
+                }
+            });
+            
+            // Download profile button
+            const downloadProfileBtn = document.getElementById('downloadProfileBtn');
+            if (downloadProfileBtn) {
+                downloadProfileBtn.addEventListener('click', function() {
+                    showToast('Downloading profile PDF...', 'info');
+                    // In a real application, this would generate and download a PDF
+                    setTimeout(() => {
+                        showToast('Profile PDF downloaded successfully', 'success');
+                    }, 1500);
+                });
+            }
+            
+            // Share profile button
+            const shareProfileBtn = document.getElementById('shareProfileBtn');
+            if (shareProfileBtn) {
+                shareProfileBtn.addEventListener('click', function() {
+                    showToast('Sharing profile...', 'info');
+                    // In a real application, this would open a share dialog
+                });
+            }
+            
+            // Logout buttons
+            const logoutBtn = document.getElementById('logoutBtn');
+            const logoutDropdown = document.getElementById('logoutDropdown');
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    logout();
+                });
+            }
+            
+            if (logoutDropdown) {
+                logoutDropdown.addEventListener('click', function() {
+                    logout();
+                });
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            
+            const themeIcon = document.querySelector('.theme-icon');
+            if (themeIcon) {
+                themeIcon.className = newTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        function logout() {
+            console.log('Logging out...');
+            showToast('Logging out...', 'info');
+            
+            // In a real application, this would clear authentication and redirect
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1000);
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.querySelector('.toast-message');
+            const toastIcon = document.querySelector('.toast-icon');
+            
+            if (!toast || !toastMessage || !toastIcon) return;
+            
+            // Set message and icon based on type
+            toastMessage.textContent = message;
+            
+            let iconClass = '';
+            switch(type) {
+                case 'success':
+                    iconClass = 'fas fa-check-circle';
+                    break;
+                case 'error':
+                    iconClass = 'fas fa-exclamation-circle';
+                    break;
+                case 'warning':
+                    iconClass = 'fas fa-exclamation-triangle';
+                    break;
+                default:
+                    iconClass = 'fas fa-info-circle';
+            }
+            
+            toastIcon.className = `toast-icon ${iconClass}`;
+            toast.className = `toast ${type}`;
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+            
+            // Close button
+            const toastClose = document.getElementById('toastClose');
+            if (toastClose) {
+                toastClose.addEventListener('click', function() {
+                    toast.classList.remove('show');
+                });
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Logs - TalantaScout Admin</title>
+    <link rel="stylesheet" href="../css/admin dashboard.css">
+    <link rel="stylesheet" href="../css/admin audit logs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+   
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>AUDIT LOGS</h1>
+            <div class="package-badge admin">ADMIN ACCESS</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="admin dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="user-management.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lobby.html" class="nav-item">
+                        <i class="fas fa-door-open"></i>
+                        <span>Lobby</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="subscription-control.html" class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Subscription Control</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="content-management.html" class="nav-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Content Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="platform-analysis.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Platform Analysis</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="#audit-logs" class="nav-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="support-moderation.html" class="nav-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Support & Moderation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="system-settings.html" class="nav-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Audit Logs</h2>
+                <p class="header-subtitle">Monitor and track all system activities and user actions</p>
+            </div>
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=SA" alt="Profile" class="profile-img">
+                        <span class="profile-name">Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="#profile" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="#settings" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Audit Overview -->
+        <div class="audit-overview">
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <div class="overview-content">
+                    <h3>Total Logs Today</h3>
+                    <div class="overview-number">1,247</div>
+                    <div class="overview-change positive">
+                        <i class="fas fa-arrow-up"></i> 156 this hour
+                    </div>
+                </div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="overview-content">
+                    <h3>Security Events</h3>
+                    <div class="overview-number">23</div>
+                    <div class="overview-change negative">
+                        <i class="fas fa-arrow-up"></i> 3 high priority
+                    </div>
+                </div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="overview-content">
+                    <h3>Failed Attempts</h3>
+                    <div class="overview-number">45</div>
+                    <div class="overview-change negative">
+                        <i class="fas fa-arrow-up"></i> 8 this hour
+                    </div>
+                </div>
+            </div>
+            <div class="overview-card">
+                <div class="overview-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="overview-content">
+                    <h3>Log Storage</h3>
+                    <div class="overview-number">2.3 GB</div>
+                    <div class="overview-change neutral">
+                        78% capacity used
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audit Tools -->
+        <div class="audit-tools">
+            <div class="tools-left">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="auditSearch" placeholder="Search logs by user, action, or IP...">
+                </div>
+                <div class="filter-controls">
+                    <select id="logTypeFilter">
+                        <option value="">All Log Types</option>
+                        <option value="authentication">Authentication</option>
+                        <option value="user_management">User Management</option>
+                        <option value="content">Content Operations</option>
+                        <option value="system">System Events</option>
+                        <option value="security">Security Events</option>
+                    </select>
+                    <select id="severityFilter">
+                        <option value="">All Severities</option>
+                        <option value="info">Info</option>
+                        <option value="warning">Warning</option>
+                        <option value="error">Error</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                    <select id="dateFilter">
+                        <option value="1h">Last 1 Hour</option>
+                        <option value="24h" selected>Last 24 Hours</option>
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+            </div>
+            <div class="tools-right">
+                <button class="btn btn-primary" id="realTimeToggle">
+                    <i class="fas fa-play"></i> Live Mode
+                </button>
+                <button class="btn btn-secondary" id="exportLogs">
+                    <i class="fas fa-download"></i> Export Logs
+                </button>
+                <button class="btn btn-danger" id="clearLogs">
+                    <i class="fas fa-trash"></i> Clear Old Logs
+                </button>
+                <button class="btn btn-primary" id="generateAuditReport">
+                    <i class="fas fa-file-pdf"></i> Generate Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Real-time Alert Banner -->
+        <div class="alert-banner" id="realTimeAlert">
+            <div class="alert-content">
+                <i class="fas fa-broadcast-tower"></i>
+                <span>Live Mode Active - Monitoring real-time audit events</span>
+            </div>
+            <button class="alert-close" id="closeRealTimeAlert">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Audit Logs Content -->
+        <div class="audit-content">
+            <!-- Main Logs Table -->
+            <div class="audit-section">
+                <div class="section-header">
+                    <h3>System Audit Logs</h3>
+                    <div class="section-actions">
+                        <div class="pagination-info">
+                            Showing <span id="currentPage">1-50</span> of <span id="totalLogs">1,247</span> logs
+                        </div>
+                        <div class="pagination-controls">
+                            <button class="btn btn-secondary" id="prevPage">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="page-number">Page 1</span>
+                            <button class="btn btn-secondary" id="nextPage">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="table-container">
+                        <table id="auditLogsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllLogs"></th>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>IP Address</th>
+                                    <th>Severity</th>
+                                    <th>Status</th>
+                                    <th>Details</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogsBody">
+                                <!-- Audit logs will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Alerts -->
+            <div class="audit-section">
+                <div class="section-header">
+                    <h3>Security Alerts</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="refreshAlerts">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-danger" id="acknowledgeAllAlerts">
+                            <i class="fas fa-check-double"></i> Acknowledge All
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="alerts-grid" id="securityAlertsGrid">
+                        <!-- Security alerts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Log Statistics -->
+            <div class="audit-section">
+                <div class="section-header">
+                    <h3>Log Statistics & Analytics</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="refreshStats">
+                            <i class="fas fa-sync-alt"></i> Refresh Stats
+                        </button>
+                        <button class="btn btn-primary" id="viewDetailedStats">
+                            <i class="fas fa-chart-bar"></i> Detailed Analytics
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-chart" id="logVolumeChart">
+                                <!-- Log volume chart will be rendered here -->
+                            </div>
+                            <div class="stat-info">
+                                <h4>Log Volume</h4>
+                                <div class="stat-number">1,247</div>
+                                <div class="stat-trend positive">+12% today</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-chart" id="eventTypeChart">
+                                <!-- Event type chart will be rendered here -->
+                            </div>
+                            <div class="stat-info">
+                                <h4>Event Types</h4>
+                                <div class="stat-breakdown">
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">Authentication</span>
+                                        <span class="breakdown-value">45%</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">User Actions</span>
+                                        <span class="breakdown-value">30%</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">System</span>
+                                        <span class="breakdown-value">25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-chart" id="severityChart">
+                                <!-- Severity chart will be rendered here -->
+                            </div>
+                            <div class="stat-info">
+                                <h4>Severity Distribution</h4>
+                                <div class="severity-breakdown">
+                                    <div class="severity-item info">
+                                        <span class="severity-label">Info</span>
+                                        <span class="severity-value">65%</span>
+                                    </div>
+                                    <div class="severity-item warning">
+                                        <span class="severity-label">Warning</span>
+                                        <span class="severity-value">20%</span>
+                                    </div>
+                                    <div class="severity-item error">
+                                        <span class="severity-label">Error</span>
+                                        <span class="severity-value">10%</span>
+                                    </div>
+                                    <div class="severity-item critical">
+                                        <span class="severity-label">Critical</span>
+                                        <span class="severity-value">5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Details Modal -->
+    <div class="modal-overlay" id="logDetailsModal">
+        <div class="modal large-modal">
+            <div class="modal-header">
+                <h3 id="logDetailsTitle">Audit Log Details</h3>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="copyLogDetails">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button class="btn btn-primary" id="exportSingleLog">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                    <button class="close-modal" id="closeLogDetailsModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="logDetailsContent">
+                    <!-- Log details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Date Range Modal -->
+    <div class="modal-overlay" id="customDateModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Custom Date Range</h3>
+                <button class="close-modal" id="closeCustomDateModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="customDateForm">
+                    <div class="form-group">
+                        <label for="startDate">Start Date & Time</label>
+                        <input type="datetime-local" id="startDate" name="startDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">End Date & Time</label>
+                        <input type="datetime-local" id="endDate" name="endDate" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelCustomDate">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Apply Range</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clear Logs Confirmation Modal -->
+    <div class="modal-overlay" id="clearLogsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Clear Audit Logs</h3>
+                <button class="close-modal" id="closeClearLogsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h4>Warning: This action cannot be undone!</h4>
+                    <p>You are about to clear audit logs older than the selected period. This will permanently remove the logs from the system.</p>
+                </div>
+                <form id="clearLogsForm">
+                    <div class="form-group">
+                        <label for="clearOlderThan">Clear logs older than:</label>
+                        <select id="clearOlderThan" name="clearOlderThan" required>
+                            <option value="30d">30 Days</option>
+                            <option value="90d">90 Days</option>
+                            <option value="1y">1 Year</option>
+                            <option value="all">All Logs</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="backupBeforeClear">
+                            <input type="checkbox" id="backupBeforeClear" name="backupBeforeClear" checked>
+                            Create backup before clearing
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelClearLogs">Cancel</button>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Clear Logs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Logs Modal -->
+    <div class="modal-overlay" id="exportLogsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Export Audit Logs</h3>
+                <button class="close-modal" id="closeExportLogsModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="exportLogsForm">
+                    <div class="form-group">
+                        <label for="exportFormat">Export Format</label>
+                        <select id="exportFormat" name="exportFormat" required>
+                            <option value="csv">CSV</option>
+                            <option value="json">JSON</option>
+                            <option value="xml">XML</option>
+                            <option value="pdf">PDF Report</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exportRange">Date Range</label>
+                        <select id="exportRange" name="exportRange" required>
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d" selected>Last 7 Days</option>
+                            <option value="30d">Last 30 Days</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exportFields">Include Fields</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="timestamp" checked>
+                                Timestamp
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="user" checked>
+                                User Information
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="action" checked>
+                                Action Details
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="resource" checked>
+                                Resource
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="ip" checked>
+                                IP Address
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="severity">
+                                Severity Level
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="exportFields" value="status">
+                                Status
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelExport">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Logs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../js/admin dashboard.js"></script>
+    <script src="../js/admin audit logs.js"></script>
+</body>
+</html>

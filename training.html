@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Player Training & Analytics</title>
+    <link rel="stylesheet" href="../css/training.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Player Analytics...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>Coach Dashboard</h1>
+            <div class="package-badge premium">PREMIUM PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                    <a href="coach dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach team management" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>My Players</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="training" class="nav-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Training Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach team management.html" class="nav-item">
+                        <i class="fas fa-futbol"></i>
+                        <span>Match Analysis</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="training.html" class="nav-item">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="coach setting.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Player Training & Analytics</h2>
+                <p class="header-subtitle">Track player progress, potential, and match performance</p>
+            </div>
+            <div class="header-actions">
+                <div class="player-selector">
+                    <i class="fas fa-user"></i>
+                    <select id="playerSelect">
+                        <option value="all">All Players</option>
+                        <option value="player1" selected>Brian Otieno</option>
+                        <option value="player2">Samuel Mwangi</option>
+                        <option value="player3">David Kamau</option>
+                        <option value="player4">James Omondi</option>
+                    </select>
+                </div>
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <select id="analyticsPeriod">
+                        <option value="current">Current Season</option>
+                        <option value="last">Last Season</option>
+                        <option value="month">Last Month</option>
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/2196F3/FFFFFF?text=CO" alt="Profile" class="profile-img">
+                        <span class="profile-name">Coach Otieno</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="coach profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="coach setting.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Player Overview -->
+        <div class="player-overview">
+            <div class="player-card">
+                <div class="player-photo">
+                    <img src="https://via.placeholder.com/120x120/4CAF50/FFFFFF?text=BO" alt="Brian Otieno">
+                </div>
+                <div class="player-info">
+                    <h3>Brian Otieno</h3>
+                    <div class="player-details">
+                        <span class="player-position">Forward</span>
+                        <span class="player-age">22 years</span>
+                        <span class="player-team">Gor Mahia FC</span>
+                    </div>
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-value">7.8</span>
+                            <span class="stat-label">Avg Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Matches</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Goals</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Assists</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="potential-rating">
+                    <div class="potential-label">Potential</div>
+                    <div class="potential-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="potential-text">High Potential</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Training Progress -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Training Progress</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="addTrainingBtn">
+                            <i class="fas fa-plus"></i> Add Session
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="progress-chart" id="trainingProgressChart">
+                        <!-- Chart will be rendered by JavaScript -->
+                    </div>
+                    <div class="training-stats">
+                        <div class="training-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Attendance</div>
+                            </div>
+                        </div>
+                        <div class="training-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-trending-up"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">+12%</div>
+                                <div class="stat-label">Improvement</div>
+                            </div>
+                        </div>
+                        <div class="training-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">7.5/10</div>
+                                <div class="stat-label">Avg Performance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Assessment -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Skill Assessment</h3>
+                    <span class="last-updated">Updated: 2 days ago</span>
+                </div>
+                <div class="section-content">
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-label">Shooting</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 82%"></div>
+                                </div>
+                                <span class="rating-value">82%</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Passing</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 78%"></div>
+                                </div>
+                                <span class="rating-value">78%</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Dribbling</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="rating-value">85%</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Defending</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 65%"></div>
+                                </div>
+                                <span class="rating-value">65%</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Physical</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 88%"></div>
+                                </div>
+                                <span class="rating-value">88%</span>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Tactical</div>
+                            <div class="skill-rating">
+                                <div class="rating-bar">
+                                    <div class="rating-fill" style="width: 72%"></div>
+                                </div>
+                                <span class="rating-value">72%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Match Performance -->
+            <div class="dashboard-section full-width">
+                <div class="section-header">
+                    <h3>Match Performance Analytics</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary" id="compareBtn">
+                            <i class="fas fa-chart-bar"></i> Compare Players
+                        </button>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="match-analytics-tabs">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="overview">Overview</button>
+                            <button class="tab-btn" data-tab="offensive">Offensive Stats</button>
+                            <button class="tab-btn" data-tab="defensive">Defensive Stats</button>
+                            <button class="tab-btn" data-tab="physical">Physical Stats</button>
+                        </div>
+                        <div class="tabs-content">
+                            <div class="tab-pane active" id="overview">
+                                <div class="stats-overview">
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-futbol"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">8</div>
+                                            <div class="stat-label">Goals</div>
+                                            <div class="stat-change positive">
+                                                <i class="fas fa-arrow-up"></i> 2 from last season
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-handshake"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">5</div>
+                                            <div class="stat-label">Assists</div>
+                                            <div class="stat-change positive">
+                                                <i class="fas fa-arrow-up"></i> 1 from last season
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-crosshairs"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">65%</div>
+                                            <div class="stat-label">Shot Accuracy</div>
+                                            <div class="stat-change positive">
+                                                <i class="fas fa-arrow-up"></i> 5% from last season
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-exchange-alt"></i>
+                                        </div>
+                                        <div class="stat-info">
+                                            <div class="stat-value">78%</div>
+                                            <div class="stat-label">Pass Accuracy</div>
+                                            <div class="stat-change positive">
+                                                <i class="fas fa-arrow-up"></i> 3% from last season
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="offensive">
+                                <div class="analytics-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Metric</th>
+                                                <th>Current</th>
+                                                <th>Last Season</th>
+                                                <th>Change</th>
+                                                <th>Team Avg</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Goals per 90min</td>
+                                                <td>0.42</td>
+                                                <td>0.35</td>
+                                                <td class="positive">+0.07</td>
+                                                <td>0.38</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Shots per game</td>
+                                                <td>3.2</td>
+                                                <td>2.8</td>
+                                                <td class="positive">+0.4</td>
+                                                <td>2.9</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Key passes per game</td>
+                                                <td>1.8</td>
+                                                <td>1.5</td>
+                                                <td class="positive">+0.3</td>
+                                                <td>1.6</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Successful dribbles</td>
+                                                <td>4.1</td>
+                                                <td>3.6</td>
+                                                <td class="positive">+0.5</td>
+                                                <td>3.4</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="defensive">
+                                <div class="analytics-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Metric</th>
+                                                <th>Current</th>
+                                                <th>Last Season</th>
+                                                <th>Change</th>
+                                                <th>Team Avg</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Tackles per game</td>
+                                                <td>1.2</td>
+                                                <td>1.0</td>
+                                                <td class="positive">+0.2</td>
+                                                <td>1.8</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Interceptions per game</td>
+                                                <td>0.8</td>
+                                                <td>0.7</td>
+                                                <td class="positive">+0.1</td>
+                                                <td>1.2</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Clearances per game</td>
+                                                <td>0.5</td>
+                                                <td>0.4</td>
+                                                <td class="positive">+0.1</td>
+                                                <td>1.1</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Aerial duels won</td>
+                                                <td>55%</td>
+                                                <td>52%</td>
+                                                <td class="positive">+3%</td>
+                                                <td>58%</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="physical">
+                                <div class="analytics-table">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Metric</th>
+                                                <th>Current</th>
+                                                <th>Last Season</th>
+                                                <th>Change</th>
+                                                <th>Team Avg</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Distance covered (km)</td>
+                                                <td>10.2</td>
+                                                <td>9.8</td>
+                                                <td class="positive">+0.4</td>
+                                                <td>10.5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Sprints per game</td>
+                                                <td>24</td>
+                                                <td>22</td>
+                                                <td class="positive">+2</td>
+                                                <td>26</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Top speed (km/h)</td>
+                                                <td>32.5</td>
+                                                <td>31.8</td>
+                                                <td class="positive">+0.7</td>
+                                                <td>31.2</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Recovery time (hrs)</td>
+                                                <td>48</td>
+                                                <td>52</td>
+                                                <td class="positive">-4</td>
+                                                <td>50</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coach Achievements -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Coach Achievements</h3>
+                    <button class="btn btn-secondary" id="addAchievementBtn">
+                        <i class="fas fa-plus"></i> Add Achievement
+                    </button>
+                </div>
+                <div class="section-content">
+                    <div class="achievements-tabs">
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="coach">As Coach</button>
+                            <button class="tab-btn" data-tab="player">As Player</button>
+                        </div>
+                        <div class="tabs-content">
+                            <div class="tab-pane active" id="coach">
+                                <div class="achievements-list">
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-trophy"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>Kenyan Premier League Champion</h4>
+                                            <p>Led Gor Mahia FC to championship victory</p>
+                                            <span class="achievement-date">2024</span>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-medal"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>Coach of the Year</h4>
+                                            <p>Kenyan Football Federation award</p>
+                                            <span class="achievement-date">2023</span>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-award"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>Youth Development Award</h4>
+                                            <p>For developing 5 players to national team</p>
+                                            <span class="achievement-date">2022</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane" id="player">
+                                <div class="achievements-list">
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-trophy"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>African Cup of Nations</h4>
+                                            <p>Represented Kenya in AFCON 2019</p>
+                                            <span class="achievement-date">2019</span>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-medal"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>Kenyan Premier League Top Scorer</h4>
+                                            <p>Scored 18 goals in a single season</p>
+                                            <span class="achievement-date">2017</span>
+                                        </div>
+                                    </div>
+                                    <div class="achievement-item">
+                                        <div class="achievement-icon">
+                                            <i class="fas fa-award"></i>
+                                        </div>
+                                        <div class="achievement-content">
+                                            <h4>Player of the Year</h4>
+                                            <p>Kenyan Football Federation award</p>
+                                            <span class="achievement-date">2016</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Potential Analysis -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h3>Potential Analysis</h3>
+                    <span class="potential-score">Potential Score: 8.2/10</span>
+                </div>
+                <div class="section-content">
+                    <div class="potential-radar" id="potentialRadar">
+                        <!-- Radar chart will be rendered by JavaScript -->
+                    </div>
+                    <div class="potential-insights">
+                        <h4>Development Insights</h4>
+                        <ul>
+                            <li>
+                                <i class="fas fa-arrow-up success"></i>
+                                <span>Exceptional physical attributes and shooting ability</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-arrow-up success"></i>
+                                <span>Strong technical skills with room for tactical growth</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-exclamation-triangle warning"></i>
+                                <span>Defensive positioning needs improvement</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-lightbulb info"></i>
+                                <span>High potential for national team selection in 2-3 years</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of Kenyan football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Training Session Modal -->
+    <div class="modal-overlay" id="addTrainingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Training Session</h3>
+                <button class="close-modal" id="closeTrainingModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="trainingForm">
+                    <div class="form-group">
+                        <label for="sessionDate">Session Date</label>
+                        <input type="date" id="sessionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionType">Session Type</label>
+                        <select id="sessionType" required>
+                            <option value="">Select type</option>
+                            <option value="technical">Technical Skills</option>
+                            <option value="tactical">Tactical</option>
+                            <option value="physical">Physical Conditioning</option>
+                            <option value="recovery">Recovery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionRating">Performance Rating (1-10)</label>
+                        <input type="number" id="sessionRating" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionNotes">Notes</label>
+                        <textarea id="sessionNotes" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelTrainingBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Session</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Achievement Modal -->
+    <div class="modal-overlay" id="addAchievementModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add Achievement</h3>
+                <button class="close-modal" id="closeAchievementModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="achievementForm">
+                    <div class="form-group">
+                        <label for="achievementType">Achievement Type</label>
+                        <select id="achievementType" required>
+                            <option value="">Select type</option>
+                            <option value="coach">As Coach</option>
+                            <option value="player">As Player</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementTitle">Title</label>
+                        <input type="text" id="achievementTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementDescription">Description</label>
+                        <textarea id="achievementDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="achievementYear">Year</label>
+                        <input type="number" id="achievementYear" min="1900" max="2030" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelAchievementBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Achievement</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="../js/training.js"></script>
+</body>
+</html>

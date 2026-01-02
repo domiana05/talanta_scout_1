@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Secure Messaging Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Secure Messaging Platform Styles */
+        :root {
+            --primary-color: #1B5E20;
+            --primary-light: #4CAF50;
+            --accent-color: #FFC107;
+            --accent-light: #FFEB3B;
+            --background-color: #F8F9FA;
+            --background-light: #FFFFFF;
+            --text-color: #1B5E20;
+            --text-light: #757575;
+            --border-color: #E0E0E0;
+            --shadow: 0 4px 16px rgba(27, 94, 32, 0.15);
+            --shadow-hover: 0 8px 24px rgba(27, 94, 32, 0.2);
+            --border-radius: 8px;
+            --border-radius-large: 16px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --player-color: #2196F3;
+            --scout-color: #FF9800;
+            --coach-color: #1B5E20;
+            --security-color: #9C27B0;
+            --error-color: #f44336;
+            --success-color: #4CAF50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            padding: var(--spacing-md);
+            height: 100vh;
+        }
+
+        .app-container {
+            display: flex;
+            height: calc(100vh - 32px);
+            background: var(--background-light);
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        /* Role Selection Sidebar */
+        .role-sidebar {
+            width: 250px;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: var(--spacing-lg);
+        }
+
+        .role-sidebar h2 {
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .role-options {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .role-option {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .role-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .role-option.active {
+            background: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .security-status {
+            margin-top: auto;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            font-size: 0.9rem;
+        }
+
+        .security-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .security-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success-color);
+        }
+
+        /* Main Messaging Area */
+        .messaging-container {
+            flex: 1;
+            display: flex;
+            height: 100%;
+        }
+
+        /* Conversations Sidebar */
+        .conversations-sidebar {
+            width: 350px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            background: var(--background-color);
+        }
+
+        .conversations-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .conversations-header h3 {
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        .conversation-filters {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .filter-btn {
+            flex: 1;
+            padding: var(--spacing-sm);
+            border: none;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: var(--spacing-md);
+            color: var(--text-light);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-sm) var(--spacing-sm) 40px;
+            border: none;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.9);
+            font-family: inherit;
+        }
+
+        .conversations-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .conversation-item:hover {
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .conversation-item.active {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .conversation-item.player {
+            border-left-color: var(--player-color);
+        }
+
+        .conversation-item.scout {
+            border-left-color: var(--scout-color);
+        }
+
+        .conversation-item.coach {
+            border-left-color: var(--coach-color);
+        }
+
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .contact-avatar.player {
+            background: var(--player-color);
+        }
+
+        .contact-avatar.scout {
+            background: var(--scout-color);
+        }
+
+        .contact-avatar.coach {
+            background: var(--coach-color);
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .conversation-type {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: var(--spacing-xs);
+            text-transform: capitalize;
+        }
+
+        .conversation-preview {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--spacing-xs);
+        }
+
+        .conversation-time {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .unread-badge {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .secure-indicator {
+            color: var(--security-color);
+            font-size: 0.7rem;
+            margin-top: var(--spacing-xs);
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--background-light);
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .contact-details h4 {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-status {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: 0.8rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .status-dot.online {
+            background: #4CAF50;
+        }
+
+        .status-dot.offline {
+            background: #f44336;
+        }
+
+        .status-dot.away {
+            background: #FFC107;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--background-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-icon:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .messages-container {
+            flex: 1;
+            padding: var(--spacing-lg);
+            overflow-y: auto;
+            background: var(--background-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .no-conversation-selected {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .no-conversation-selected i {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.5;
+        }
+
+        .no-conversation-selected h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .message {
+            max-width: 70%;
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-large);
+            position: relative;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: var(--spacing-xs);
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: var(--background-light);
+            border: 1px solid var(--border-color);
+            border-bottom-left-radius: var(--spacing-xs);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-xs);
+            font-size: 0.8rem;
+        }
+
+        .message.sent .message-header {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .message.received .message-header {
+            color: var(--text-light);
+        }
+
+        .message-content {
+            line-height: 1.4;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: var(--spacing-xs);
+            text-align: right;
+        }
+
+        .message.session-invite {
+            border-left: 4px solid var(--accent-color);
+            background: #FFF9C4;
+        }
+
+        .session-invite-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .session-details {
+            background: white;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+        }
+
+        .session-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .message-input-container {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+            background: var(--background-light);
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .message-input {
+            flex: 1;
+            display: flex;
+            background: var(--background-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .message-input input {
+            flex: 1;
+            border: none;
+            padding: var(--spacing-md);
+            font-family: inherit;
+            background: transparent;
+        }
+
+        .message-input input:focus {
+            outline: none;
+        }
+
+        .message-input input:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-send {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0 var(--spacing-md);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: var(--primary-light);
+        }
+
+        .btn-send:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-action {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--background-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-action:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--background-light);
+            border-radius: var(--border-radius-large);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .close-modal:hover {
+            color: var(--text-color);
+        }
+
+        .modal-body {
+            padding: var(--spacing-lg);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .contact-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-info-label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .contact-info-value {
+            color: var(--text-light);
+        }
+
+        /* Schedule Form */
+        .schedule-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: var(--spacing-sm);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-lg);
+        }
+
+        /* Security Features */
+        .security-features {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-sm);
+            background: rgba(156, 39, 176, 0.1);
+            border-radius: var(--border-radius);
+        }
+
+        .security-features i {
+            color: var(--security-color);
+        }
+
+        .security-features span {
+            font-size: 0.8rem;
+            color: var(--security-color);
+        }
+
+        /* Quick Actions Panel */
+        .quick-actions-panel {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            right: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            z-index: 100;
+        }
+
+        .quick-action {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .quick-action:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: var(--background-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .role-sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            
+            .role-options {
+                flex-direction: row;
+            }
+            
+            .security-status {
+                margin-top: 0;
+                margin-left: var(--spacing-md);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .messaging-container {
+                flex-direction: column;
+                height: calc(100vh - 16px);
+            }
+            
+            .conversations-sidebar {
+                width: 100%;
+                height: 40%;
+            }
+            
+            .chat-area {
+                height: 60%;
+            }
+            
+            .quick-actions-panel {
+                bottom: var(--spacing-md);
+                right: var(--spacing-md);
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Role Selection Sidebar -->
+        <div class="role-sidebar">
+            <h2>TalantaScout</h2>
+            <div class="role-options">
+                <div class="role-option active" data-role="coach">
+                    <i class="fas fa-whistle"></i> Coach
+                </div>
+                <div class="role-option" data-role="scout">
+                    <i class="fas fa-binoculars"></i> Scout
+                </div>
+                <div class="role-option" data-role="player">
+                    <i class="fas fa-running"></i> Player
+                </div>
+            </div>
+            <div class="security-status">
+                <div class="security-indicator">
+                    <div class="security-dot"></div>
+                    <span>End-to-End Encrypted</span>
+                </div>
+                <p>All messages are secured with military-grade encryption</p>
+            </div>
+        </div>
+
+        <!-- Main Messaging Area -->
+        <div class="messaging-container">
+            <!-- Conversations Sidebar -->
+            <div class="conversations-sidebar">
+                <div class="conversations-header">
+                    <h3 id="roleHeader">Coach Conversations</h3>
+                    <div class="conversation-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="player">Players</button>
+                        <button class="filter-btn" data-filter="scout">Scouts</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search contacts..." id="searchContacts">
+                    </div>
+                </div>
+                <div class="conversations-list" id="conversationsList">
+                    <!-- Conversations will be loaded by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-header-info">
+                        <div class="contact-avatar" id="contactAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4 id="currentContactName">Select a contact to start chatting</h4>
+                            <p id="currentContactType">Choose from the list on the left</p>
+                            <div class="contact-status" id="contactStatus">
+                                <span class="status-dot"></span>
+                                <span class="status-text">Offline</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" id="infoBtn" title="Contact Information">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                        <button class="btn-icon" id="callBtn" title="Voice Call">
+                            <i class="fas fa-phone"></i>
+                        </button>
+                        <button class="btn-icon" id="videoBtn" title="Video Call">
+                            <i class="fas fa-video"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <div class="no-conversation-selected" id="noConversation">
+                        <i class="fas fa-comments"></i>
+                        <h3>No Conversation Selected</h3>
+                        <p>Select a contact from the sidebar to start messaging</p>
+                    </div>
+                    <!-- Messages will be loaded by JavaScript -->
+                </div>
+
+                <div class="message-input-container" id="messageInputContainer">
+                    <div class="security-features">
+                        <i class="fas fa-lock"></i>
+                        <span>Messages are end-to-end encrypted</span>
+                    </div>
+                    <div class="message-input">
+                        <input type="text" placeholder="Type your message..." id="messageInput" disabled>
+                        <button class="btn-send" id="sendBtn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="message-actions">
+                        <button class="btn-action" id="attachBtn" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="btn-action" id="emojiBtn" title="Add Emoji">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                        <button class="btn-action" id="scheduleBtn" title="Schedule Session">
+                            <i class="fas fa-calendar-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Info Modal -->
+    <div class="modal-overlay" id="contactInfoModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Contact Information</h3>
+                <button class="close-modal" id="closeContactInfoModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="contact-info" id="contactInfoContent">
+                    <!-- Contact info will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Session Modal -->
+    <div class="modal-overlay" id="scheduleSessionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Schedule Training Session</h3>
+                <button class="close-modal" id="closeScheduleModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-form">
+                    <div class="form-group">
+                        <label for="sessionTitle">Session Title</label>
+                        <input type="text" id="sessionTitle" placeholder="Enter session title">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionDate">Date</label>
+                        <input type="date" id="sessionDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionTime">Time</label>
+                        <input type="time" id="sessionTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionDuration">Duration (minutes)</label>
+                        <input type="number" id="sessionDuration" min="15" max="180" value="60">
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionType">Session Type</label>
+                        <select id="sessionType">
+                            <option value="technical">Technical Training</option>
+                            <option value="tactical">Tactical Session</option>
+                            <option value="physical">Physical Conditioning</option>
+                            <option value="video">Video Analysis</option>
+                            <option value="meeting">One-on-One Meeting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sessionNotes">Additional Notes</label>
+                        <textarea id="sessionNotes" placeholder="Any additional information..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" id="cancelSchedule">Cancel</button>
+                        <button class="btn btn-primary" id="confirmSchedule">Schedule Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Panel -->
+    <div class="quick-actions-panel">
+        <button class="quick-action" id="newGroupBtn" title="Create Group Chat">
+            <i class="fas fa-users"></i>
+        </button>
+        <button class="quick-action" id="broadcastBtn" title="Send Broadcast">
+            <i class="fas fa-bullhorn"></i>
+        </button>
+        <button class="quick-action" id="notesBtn" title="Coach Notes">
+            <i class="fas fa-clipboard"></i>
+        </button>
+    </div>
+
+    <script>
+        // Secure Messaging Platform JavaScript for TalantaScout
+
+        // Sample data for contacts and conversations
+        const contactsData = {
+            coach: [
+                // Players
+                {
+                    id: 1,
+                    name: 'Brian Omondi',
+                    type: 'player',
+                    position: 'Midfielder',
+                    age: 18,
+                    team: 'Youth Academy',
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-06',
+                    avatar: 'BO',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'player',
+                            content: 'Coach, I need advice on improving my passing accuracy.',
+                            timestamp: '2025-01-06T10:30:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'coach',
+                            content: 'Focus on your body positioning and follow through. Let\'s work on it in training tomorrow.',
+                            timestamp: '2025-01-06T14:45:00'
+                        },
+                        {
+                            id: 3,
+                            sender: 'player',
+                            content: 'Thank you, Coach. I\'ll be there early for extra practice.',
+                            timestamp: '2025-01-07T09:15:00'
+                        }
+                    ],
+                    unread: 0
+                },
+                {
+                    id: 2,
+                    name: 'Sarah Mwende',
+                    type: 'player',
+                    position: 'Striker',
+                    age: 17,
+                    team: 'Youth Academy',
+                    location: 'Nakuru',
+                    status: 'offline',
+                    lastContact: '2025-01-04',
+                    avatar: 'SM',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'coach',
+                            content: 'Great finishing in yesterday\'s match, Sarah! Your positioning was excellent.',
+                            timestamp: '2025-01-04T16:20:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'player',
+                            content: 'Thank you, Coach! I\'ve been working on my movement in the box.',
+                            timestamp: '2025-01-04T17:30:00'
+                        }
+                    ],
+                    unread: 1
+                },
+                // Scouts
+                {
+                    id: 3,
+                    name: 'Samuel Ochieng',
+                    type: 'scout',
+                    organization: 'Gor Mahia FC',
+                    experience: '5 years',
+                    specialties: ['Midfielders', 'Youth Development'],
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-05',
+                    avatar: 'SO',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'scout',
+                            content: 'Coach, I was impressed with Brian\'s performance. Does he have professional aspirations?',
+                            timestamp: '2025-01-05T10:30:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'coach',
+                            content: 'Yes, he\'s very dedicated. I believe he has potential for higher levels.',
+                            timestamp: '2025-01-05T14:45:00'
+                        }
+                    ],
+                    unread: 0
+                },
+                {
+                    id: 4,
+                    name: 'Mary Wanjiku',
+                    type: 'scout',
+                    organization: 'AFC Leopards',
+                    experience: '8 years',
+                    specialties: ['Strikers', 'Technical Skills'],
+                    location: 'Nakuru',
+                    status: 'away',
+                    lastContact: '2025-01-03',
+                    avatar: 'MW',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'coach',
+                            content: 'Mary, Sarah has shown remarkable improvement this season. Her goal tally speaks for itself.',
+                            timestamp: '2025-01-03T16:20:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'scout',
+                            content: 'I\'ve noticed! Let\'s schedule a meeting to discuss her potential progression.',
+                            timestamp: '2025-01-03T17:30:00'
+                        }
+                    ],
+                    unread: 0
+                }
+            ],
+            scout: [
+                {
+                    id: 1,
+                    name: 'Coach Kamau',
+                    type: 'coach',
+                    organization: 'Youth Academy',
+                    experience: '10 years',
+                    specialties: ['Youth Development', 'Technical Training'],
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-06',
+                    avatar: 'CK',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'coach',
+                            content: 'Samuel, I wanted to update you on Brian\'s progress.',
+                            timestamp: '2025-01-06T10:30:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'scout',
+                            content: 'Great, I\'m very interested in his development.',
+                            timestamp: '2025-01-06T14:45:00'
+                        }
+                    ],
+                    unread: 0
+                },
+                {
+                    id: 2,
+                    name: 'Brian Omondi',
+                    type: 'player',
+                    position: 'Midfielder',
+                    age: 18,
+                    team: 'Youth Academy',
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-04',
+                    avatar: 'BO',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'scout',
+                            content: 'Brian, I was impressed with your performance last weekend.',
+                            timestamp: '2025-01-04T16:20:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'player',
+                            content: 'Thank you! I\'ve been working hard on my game.',
+                            timestamp: '2025-01-04T17:30:00'
+                        }
+                    ],
+                    unread: 0
+                }
+            ],
+            player: [
+                {
+                    id: 1,
+                    name: 'Coach Kamau',
+                    type: 'coach',
+                    organization: 'Youth Academy',
+                    experience: '10 years',
+                    specialties: ['Youth Development', 'Technical Training'],
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-06',
+                    avatar: 'CK',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'coach',
+                            content: 'Brian, great work in training today. Your passing has improved.',
+                            timestamp: '2025-01-06T10:30:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'player',
+                            content: 'Thank you, Coach! I\'ve been practicing daily.',
+                            timestamp: '2025-01-06T14:45:00'
+                        }
+                    ],
+                    unread: 0
+                },
+                {
+                    id: 2,
+                    name: 'Samuel Ochieng',
+                    type: 'scout',
+                    organization: 'Gor Mahia FC',
+                    experience: '5 years',
+                    specialties: ['Midfielders', 'Youth Development'],
+                    location: 'Nairobi',
+                    status: 'online',
+                    lastContact: '2025-01-04',
+                    avatar: 'SO',
+                    messages: [
+                        {
+                            id: 1,
+                            sender: 'scout',
+                            content: 'Brian, I was impressed with your performance last weekend.',
+                            timestamp: '2025-01-04T16:20:00'
+                        },
+                        {
+                            id: 2,
+                            sender: 'player',
+                            content: 'Thank you! I\'ve been working hard on my game.',
+                            timestamp: '2025-01-04T17:30:00'
+                        }
+                    ],
+                    unread: 0
+                }
+            ]
+        };
+
+        // Current state
+        let currentRole = 'coach';
+        let currentFilter = 'all';
+        let currentContact = null;
+        let searchQuery = '';
+
+        // DOM Elements
+        const roleOptions = document.querySelectorAll('.role-option');
+        const roleHeader = document.getElementById('roleHeader');
+        const conversationsList = document.getElementById('conversationsList');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchContacts = document.getElementById('searchContacts');
+        const chatHeader = document.getElementById('chatHeader');
+        const contactAvatar = document.getElementById('contactAvatar');
+        const currentContactName = document.getElementById('currentContactName');
+        const currentContactType = document.getElementById('currentContactType');
+        const contactStatus = document.getElementById('contactStatus');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const noConversation = document.getElementById('noConversation');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const messageInputContainer = document.getElementById('messageInputContainer');
+        const contactInfoModal = document.getElementById('contactInfoModal');
+        const closeContactInfoModal = document.getElementById('closeContactInfoModal');
+        const contactInfoContent = document.getElementById('contactInfoContent');
+        const infoBtn = document.getElementById('infoBtn');
+        const scheduleBtn = document.getElementById('scheduleBtn');
+        const scheduleSessionModal = document.getElementById('scheduleSessionModal');
+        const closeScheduleModal = document.getElementById('closeScheduleModal');
+        const cancelSchedule = document.getElementById('cancelSchedule');
+        const confirmSchedule = document.getElementById('confirmSchedule');
+
+        // Initialize the application
+        function init() {
+            // Set up event listeners
+            roleOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const role = option.getAttribute('data-role');
+                    setRole(role);
+                });
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    setFilter(filter);
+                });
+            });
+
+            searchContacts.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderConversations();
+            });
+
+            infoBtn.addEventListener('click', showContactInfo);
+            closeContactInfoModal.addEventListener('click', () => {
+                contactInfoModal.classList.remove('active');
+            });
+
+            scheduleBtn.addEventListener('click', () => {
+                if (currentContact) {
+                    scheduleSessionModal.classList.add('active');
+                }
+            });
+
+            closeScheduleModal.addEventListener('click', () => {
+                scheduleSessionModal.classList.remove('active');
+            });
+
+            cancelSchedule.addEventListener('click', () => {
+                scheduleSessionModal.classList.remove('active');
+            });
+
+            confirmSchedule.addEventListener('click', scheduleSession);
+
+            messageInput.addEventListener('input', () => {
+                sendBtn.disabled = messageInput.value.trim() === '';
+            });
+
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !sendBtn.disabled) {
+                    sendMessage();
+                }
+            });
+
+            sendBtn.addEventListener('click', sendMessage);
+
+            // Initial render
+            renderConversations();
+        }
+
+        // Set the current role
+        function setRole(role) {
+            currentRole = role;
+            
+            // Update UI
+            roleOptions.forEach(option => {
+                if (option.getAttribute('data-role') === role) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+
+            // Update header
+            roleHeader.textContent = `${capitalizeFirstLetter(role)} Conversations`;
+            
+            // Reset current contact
+            currentContact = null;
+            renderConversations();
+            renderChatArea();
+        }
+
+        // Set the current filter
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Update UI
+            filterBtns.forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            renderConversations();
+        }
+
+        // Render the conversations list
+        function renderConversations() {
+            const contacts = contactsData[currentRole];
+            
+            // Filter contacts based on current filter and search query
+            let filteredContacts = contacts.filter(contact => {
+                // Apply type filter
+                if (currentFilter !== 'all' && contact.type !== currentFilter) {
+                    return false;
+                }
+                
+                // Apply search filter
+                if (searchQuery && !contact.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Sort by last contact (most recent first)
+            filteredContacts.sort((a, b) => new Date(b.lastContact) - new Date(a.lastContact));
+            
+            // Generate HTML
+            let html = '';
+            
+            if (filteredContacts.length === 0) {
+                html = `
+                    <div class="no-conversations">
+                        <p>No conversations found</p>
+                    </div>
+                `;
+            } else {
+                filteredContacts.forEach(contact => {
+                    const lastMessage = contact.messages[contact.messages.length - 1];
+                    const isActive = currentContact && currentContact.id === contact.id;
+                    
+                    html += `
+                        <div class="conversation-item ${contact.type} ${isActive ? 'active' : ''}" data-id="${contact.id}">
+                            <div class="contact-avatar ${contact.type}">${contact.avatar}</div>
+                            <div class="conversation-info">
+                                <div class="conversation-name">${contact.name}</div>
+                                <div class="conversation-type">${contact.type}</div>
+                                <div class="conversation-preview">${lastMessage.content}</div>
+                                <div class="secure-indicator">
+                                    <i class="fas fa-lock"></i> End-to-end encrypted
+                                </div>
+                            </div>
+                            <div class="conversation-meta">
+                                <div class="conversation-time">${formatTime(lastMessage.timestamp)}</div>
+                                ${contact.unread > 0 ? `<div class="unread-badge">${contact.unread}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            conversationsList.innerHTML = html;
+            
+            // Add event listeners to conversation items
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const contactId = parseInt(item.getAttribute('data-id'));
+                    selectContact(contactId);
+                });
+            });
+        }
+
+        // Select a contact to chat with
+        function selectContact(contactId) {
+            const contacts = contactsData[currentRole];
+            currentContact = contacts.find(contact => contact.id === contactId);
+            
+            // Mark as read
+            currentContact.unread = 0;
+            
+            renderConversations();
+            renderChatArea();
+        }
+
+        // Render the chat area
+        function renderChatArea() {
+            if (!currentContact) {
+                noConversation.classList.remove('hidden');
+                messagesContainer.innerHTML = '';
+                messageInput.disabled = true;
+                sendBtn.disabled = true;
+                return;
+            }
+            
+            noConversation.classList.add('hidden');
+            messageInput.disabled = false;
+            
+            // Update contact info in header
+            contactAvatar.className = `contact-avatar ${currentContact.type}`;
+            contactAvatar.innerHTML = currentContact.avatar;
+            currentContactName.textContent = currentContact.name;
+            currentContactType.textContent = capitalizeFirstLetter(currentContact.type);
+            
+            // Update status
+            const statusDot = contactStatus.querySelector('.status-dot');
+            const statusText = contactStatus.querySelector('.status-text');
+            
+            statusDot.className = `status-dot ${currentContact.status}`;
+            statusText.textContent = capitalizeFirstLetter(currentContact.status);
+            
+            // Render messages
+            let messagesHtml = '';
+            
+            currentContact.messages.forEach(message => {
+                const isSent = message.sender === currentRole;
+                const messageClass = isSent ? 'sent' : 'received';
+                const senderName = isSent ? 'You' : currentContact.name;
+                
+                messagesHtml += `
+                    <div class="message ${messageClass}">
+                        <div class="message-header">
+                            <span class="sender">${senderName}</span>
+                            <span class="timestamp">${formatTime(message.timestamp)}</span>
+                        </div>
+                        <div class="message-content">${message.content}</div>
+                    </div>
+                `;
+            });
+            
+            messagesContainer.innerHTML = messagesHtml;
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Show contact information modal
+        function showContactInfo() {
+            if (!currentContact) return;
+            
+            let infoHtml = '';
+            
+            if (currentContact.type === 'player') {
+                infoHtml = `
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Position:</span>
+                        <span class="contact-info-value">${currentContact.position}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Age:</span>
+                        <span class="contact-info-value">${currentContact.age}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Team:</span>
+                        <span class="contact-info-value">${currentContact.team}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Location:</span>
+                        <span class="contact-info-value">${currentContact.location}</span>
+                    </div>
+                `;
+            } else if (currentContact.type === 'scout') {
+                infoHtml = `
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Organization:</span>
+                        <span class="contact-info-value">${currentContact.organization}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Experience:</span>
+                        <span class="contact-info-value">${currentContact.experience}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Specialties:</span>
+                        <span class="contact-info-value">${currentContact.specialties.join(', ')}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Location:</span>
+                        <span class="contact-info-value">${currentContact.location}</span>
+                    </div>
+                `;
+            } else if (currentContact.type === 'coach') {
+                infoHtml = `
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Organization:</span>
+                        <span class="contact-info-value">${currentContact.organization}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Experience:</span>
+                        <span class="contact-info-value">${currentContact.experience}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Specialties:</span>
+                        <span class="contact-info-value">${currentContact.specialties.join(', ')}</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <span class="contact-info-label">Location:</span>
+                        <span class="contact-info-value">${currentContact.location}</span>
+                    </div>
+                `;
+            }
+            
+            contactInfoContent.innerHTML = infoHtml;
+            contactInfoModal.classList.add('active');
+        }
+
+        // Schedule a session
+        function scheduleSession() {
+            const title = document.getElementById('sessionTitle').value;
+            const date = document.getElementById('sessionDate').value;
+            const time = document.getElementById('sessionTime').value;
+            const duration = document.getElementById('sessionDuration').value;
+            const type = document.getElementById('sessionType').value;
+            const notes = document.getElementById('sessionNotes').value;
+            
+            if (!title || !date || !time) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Create session message
+            const sessionMessage = {
+                id: currentContact.messages.length + 1,
+                sender: currentRole,
+                content: '',
+                timestamp: new Date().toISOString(),
+                isSessionInvite: true,
+                sessionDetails: {
+                    title,
+                    date,
+                    time,
+                    duration,
+                    type,
+                    notes
+                }
+            };
+            
+            // Add to messages
+            currentContact.messages.push(sessionMessage);
+            
+            // Update last contact
+            currentContact.lastContact = new Date().toISOString().split('T')[0];
+            
+            // Close modal
+            scheduleSessionModal.classList.remove('active');
+            
+            // Reset form
+            document.getElementById('sessionTitle').value = '';
+            document.getElementById('sessionDate').value = '';
+            document.getElementById('sessionTime').value = '';
+            document.getElementById('sessionDuration').value = '60';
+            document.getElementById('sessionType').value = 'technical';
+            document.getElementById('sessionNotes').value = '';
+            
+            // Render updated chat
+            renderChatArea();
+            
+            // Show success message
+            alert('Session scheduled successfully!');
+        }
+
+        // Send a message
+        function sendMessage() {
+            const content = messageInput.value.trim();
+            
+            if (!content || !currentContact) return;
+            
+            // Create message
+            const message = {
+                id: currentContact.messages.length + 1,
+                sender: currentRole,
+                content,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Add to messages
+            currentContact.messages.push(message);
+            
+            // Update last contact
+            currentContact.lastContact = new Date().toISOString().split('T')[0];
+            
+            // Clear input
+            messageInput.value = '';
+            sendBtn.disabled = true;
+            
+            // Render updated chat
+            renderChatArea();
+        }
+
+        // Utility functions
+        function capitalizeFirstLetter(string) {
+            return string.charAt(0).toUpperCase() + string.slice(1);
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } else if (diffDays === 1) {
+                return 'Yesterday';
+            } else if (diffDays < 7) {
+                return date.toLocaleDateString([], { weekday: 'short' });
+            } else {
+                return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

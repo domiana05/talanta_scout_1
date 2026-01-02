@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Player Database</title>
+    <link rel="stylesheet" href="../css/training.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <style>
+        /* Database and Search Styles */
+        .database-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+        
+        .search-container {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .advanced-search-btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+        
+        .advanced-search-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .database-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .filter-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background: var(--background-color);
+            color: var(--text-color);
+        }
+        
+        .player-table-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        
+        .player-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .player-table th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: var(--spacing-md);
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .player-table th:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .player-table th i {
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+        
+        .player-table td {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .player-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .player-table tr:hover {
+            background: var(--background-color);
+        }
+        
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .player-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .player-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .player-name {
+            font-weight: 600;
+        }
+        
+        .player-club {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .player-position {
+            padding: 4px 8px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .player-age {
+            text-align: center;
+        }
+        
+        .player-rating {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .player-potential {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .potential-stars {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .potential-stars i {
+            color: var(--accent-color);
+            font-size: 0.8rem;
+        }
+        
+        .player-actions {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+        
+        .action-btn {
+            padding: 6px 10px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .action-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .action-btn.secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .action-btn.outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .pagination-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .pagination-controls {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .pagination-btn {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background: var(--background-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination-btn:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .pagination-numbers {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .pagination-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background: var(--background-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .pagination-number.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .pagination-number:hover:not(.active) {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+        }
+        
+        .results-count {
+            margin-bottom: var(--spacing-md);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .view-btn {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            background: var(--background-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .view-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .player-grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .player-grid-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .player-grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .player-grid-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .player-grid-body {
+            padding: var(--spacing-md);
+        }
+        
+        .player-grid-footer {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .player-grid-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .player-grid-name {
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .player-grid-details {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .player-grid-detail {
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 12px;
+        }
+        
+        .player-grid-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .player-grid-stat {
+            text-align: center;
+        }
+        
+        .player-grid-stat-value {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .player-grid-stat-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+        
+        .watchlist-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+        }
+        
+        .player-grid-item {
+            position: relative;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .database-filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-table-container {
+                overflow-x: auto;
+            }
+            
+            .player-grid-view {
+                grid-template-columns: 1fr;
+            }
+            
+            .pagination {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Player Database...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>Scout Dashboard</h1>
+            <div class="package-badge premium">PRO SCOUT PACKAGE</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li>
+                     <li class="active">
+                    <a href="../html/scout dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/scout player database.html" class="nav-item">
+                        <i class="fas fa-database"></i>
+                        <span>Player Database</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../html/scout watchlist.html" class="nav-item">
+                        <i class="fas fa-binoculars"></i>
+                        <span>My Watchlist</span>
+                    </a>
+                <li>
+                    <a href="../html/scout setting.html" class="nav-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Player Database</h2>
+                <p class="header-subtitle">Discover and analyze football talent worldwide</p>
+            </div>
+            <div class="header-actions">
+                <div class="player-selector">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="playerSearch" placeholder="Search players...">
+                </div>
+                <div class="date-filter">
+                    <i class="fas fa-filter"></i>
+                    <select id="scoutFilter">
+                        <option value="all">All Players</option>
+                        <option value="watchlist">My Watchlist</option>
+                        <option value="recent">Recently Viewed</option>
+                        <option value="high-potential">High Potential</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/2196F3/FFFFFF?text=SC" alt="Profile" class="profile-img">
+                        <span class="profile-name">Scout Kamau</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="scout-profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="scout-settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Database Header -->
+        <div class="database-header">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search by name, club, country...">
+                </div>
+                <button class="advanced-search-btn" id="advancedSearchBtn">
+                    <i class="fas fa-sliders-h"></i> Advanced
+                </button>
+            </div>
+            
+            <div class="view-toggle">
+                <button class="view-btn active" id="tableViewBtn">
+                    <i class="fas fa-table"></i> Table
+                </button>
+                <button class="view-btn" id="gridViewBtn">
+                    <i class="fas fa-th"></i> Grid
+                </button>
+            </div>
+        </div>
+
+        <!-- Advanced Filters -->
+        <div class="database-filters" id="advancedFilters">
+            <div class="filter-group">
+                <label for="positionFilter">Position</label>
+                <select id="positionFilter">
+                    <option value="all">All Positions</option>
+                    <option value="gk">Goalkeeper</option>
+                    <option value="df">Defender</option>
+                    <option value="mf">Midfielder</option>
+                    <option value="fw">Forward</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="ageFilter">Age Range</label>
+                <select id="ageFilter">
+                    <option value="all">All Ages</option>
+                    <option value="u18">Under 18</option>
+                    <option value="18-23">18-23</option>
+                    <option value="24-28">24-28</option>
+                    <option value="29+">29+</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="potentialFilter">Potential</label>
+                <select id="potentialFilter">
+                    <option value="all">All Potential</option>
+                    <option value="high">High Potential</option>
+                    <option value="medium">Medium Potential</option>
+                    <option value="low">Low Potential</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="countryFilter">Country</label>
+                <select id="countryFilter">
+                    <option value="all">All Countries</option>
+                    <option value="kenya">Kenya</option>
+                    <option value="nigeria">Nigeria</option>
+                    <option value="ghana">Ghana</option>
+                    <option value="south-africa">South Africa</option>
+                    <option value="ivory-coast">Ivory Coast</option>
+                    <option value="senegal">Senegal</option>
+                    <option value="egypt">Egypt</option>
+                    <option value="morocco">Morocco</option>
+                    <option value="tanzania">Tanzania</option>
+                    <option value="uganda">Uganda</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="regionFilter">Region</label>
+                <select id="regionFilter">
+                    <option value="all">All Regions</option>
+                    <option value="nairobi">Nairobi</option>
+                    <option value="coast">Coast</option>
+                    <option value="rift">Rift Valley</option>
+                    <option value="western">Western</option>
+                    <option value="eastern">Eastern</option>
+                    <option value="nyanza">Nyanza</option>
+                    <option value="north-eastern">North Eastern</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="statusFilter">Contract Status</label>
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="contracted">Contracted</option>
+                    <option value="loan">Available for Loan</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="ratingFilter">Minimum Rating</label>
+                <select id="ratingFilter">
+                    <option value="0">Any Rating</option>
+                    <option value="6.0">6.0+</option>
+                    <option value="6.5">6.5+</option>
+                    <option value="7.0">7.0+</option>
+                    <option value="7.5">7.5+</option>
+                    <option value="8.0">8.0+</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="footFilter">Preferred Foot</label>
+                <select id="footFilter">
+                    <option value="all">Both Feet</option>
+                    <option value="right">Right</option>
+                    <option value="left">Left</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-count" id="resultsCount">
+            Showing <span id="currentCount">0</span> of <span id="totalCount">0</span> players
+        </div>
+
+        <!-- Table View -->
+        <div class="player-table-container" id="tableView">
+            <table class="player-table">
+                <thead>
+                    <tr>
+                        <th data-sort="name">Player <i class="fas fa-sort"></i></th>
+                        <th data-sort="position">Position <i class="fas fa-sort"></i></th>
+                        <th data-sort="age">Age <i class="fas fa-sort"></i></th>
+                        <th data-sort="country">Country <i class="fas fa-sort"></i></th>
+                        <th data-sort="club">Club <i class="fas fa-sort"></i></th>
+                        <th data-sort="rating">Rating <i class="fas fa-sort"></i></th>
+                        <th data-sort="potential">Potential <i class="fas fa-sort"></i></th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="playerTableBody">
+                    <!-- Player data will be populated here -->
+                </tbody>
+            </table>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-info" id="paginationInfo">
+                    Page 1 of 1
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prevPageBtn" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="pagination-numbers" id="paginationNumbers">
+                        <!-- Page numbers will be populated here -->
+                    </div>
+                    <button class="pagination-btn" id="nextPageBtn">
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid View -->
+        <div class="player-grid-view hidden" id="gridView">
+            <!-- Player cards will be populated here -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Empowering the next generation of football stars.</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // Player Database JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the database
+            initPlayerDatabase();
+            
+            // Set up event listeners
+            setupDatabaseEventListeners();
+        });
+
+        // Sample player data
+        const playerData = [
+            {
+                id: 1,
+                name: "Brian Otieno",
+                position: "Forward",
+                age: 22,
+                country: "Kenya",
+                region: "Nairobi",
+                club: "Gor Mahia FC",
+                rating: 7.8,
+                potential: 85,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/4CAF50/FFFFFF?text=BO",
+                stats: {
+                    goals: 8,
+                    assists: 5,
+                    appearances: 15
+                }
+            },
+            {
+                id: 2,
+                name: "Samuel Mwangi",
+                position: "Midfielder",
+                age: 19,
+                country: "Kenya",
+                region: "Rift Valley",
+                club: "AFC Leopards",
+                rating: 7.2,
+                potential: 92,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/2196F3/FFFFFF?text=SM",
+                stats: {
+                    goals: 3,
+                    assists: 7,
+                    appearances: 12
+                }
+            },
+            {
+                id: 3,
+                name: "David Kamau",
+                position: "Defender",
+                age: 25,
+                country: "Kenya",
+                region: "Nairobi",
+                club: "Tusker FC",
+                rating: 7.5,
+                potential: 78,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/FF9800/FFFFFF?text=DK",
+                stats: {
+                    goals: 1,
+                    assists: 2,
+                    appearances: 18
+                }
+            },
+            {
+                id: 4,
+                name: "James Omondi",
+                position: "Goalkeeper",
+                age: 28,
+                country: "Kenya",
+                region: "Coast",
+                club: "Bandari FC",
+                rating: 7.1,
+                potential: 70,
+                contractStatus: "available",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/9C27B0/FFFFFF?text=JO",
+                stats: {
+                    cleanSheets: 6,
+                    saves: 42,
+                    appearances: 14
+                }
+            },
+            {
+                id: 5,
+                name: "Victor Wanyama",
+                position: "Midfielder",
+                age: 32,
+                country: "Kenya",
+                region: "Nairobi",
+                club: "CF Montréal",
+                rating: 7.4,
+                potential: 65,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/607D8B/FFFFFF?text=VW",
+                stats: {
+                    goals: 2,
+                    assists: 4,
+                    appearances: 20
+                }
+            },
+            {
+                id: 6,
+                name: "Michael Olunga",
+                position: "Forward",
+                age: 29,
+                country: "Kenya",
+                region: "Nairobi",
+                club: "Al Duhail SC",
+                rating: 8.1,
+                potential: 75,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/795548/FFFFFF?text=MO",
+                stats: {
+                    goals: 12,
+                    assists: 3,
+                    appearances: 16
+                }
+            },
+            {
+                id: 7,
+                name: "Joseph Okumu",
+                position: "Defender",
+                age: 26,
+                country: "Kenya",
+                region: "Western",
+                club: "Stade de Reims",
+                rating: 7.6,
+                potential: 82,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/009688/FFFFFF?text=JO",
+                stats: {
+                    goals: 1,
+                    assists: 1,
+                    appearances: 22
+                }
+            },
+            {
+                id: 8,
+                name: "Richard Odada",
+                position: "Midfielder",
+                age: 23,
+                country: "Kenya",
+                region: "Nairobi",
+                club: "Philadelphia Union",
+                rating: 6.9,
+                potential: 80,
+                contractStatus: "loan",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/8BC34A/FFFFFF?text=RO",
+                stats: {
+                    goals: 0,
+                    assists: 3,
+                    appearances: 10
+                }
+            },
+            {
+                id: 9,
+                name: "Victor Osimhen",
+                position: "Forward",
+                age: 24,
+                country: "Nigeria",
+                region: "Lagos",
+                club: "Napoli",
+                rating: 8.7,
+                potential: 90,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/3F51B5/FFFFFF?text=VO",
+                stats: {
+                    goals: 18,
+                    assists: 4,
+                    appearances: 20
+                }
+            },
+            {
+                id: 10,
+                name: "Mohamed Salah",
+                position: "Forward",
+                age: 31,
+                country: "Egypt",
+                region: "Cairo",
+                club: "Liverpool",
+                rating: 8.9,
+                potential: 85,
+                contractStatus: "contracted",
+                preferredFoot: "left",
+                photo: "https://via.placeholder.com/60x60/E91E63/FFFFFF?text=MS",
+                stats: {
+                    goals: 15,
+                    assists: 8,
+                    appearances: 22
+                }
+            },
+            {
+                id: 11,
+                name: "Sadio Mané",
+                position: "Forward",
+                age: 31,
+                country: "Senegal",
+                region: "Dakar",
+                club: "Al Nassr",
+                rating: 8.5,
+                potential: 80,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/FF5722/FFFFFF?text=SM",
+                stats: {
+                    goals: 12,
+                    assists: 6,
+                    appearances: 18
+                }
+            },
+            {
+                id: 12,
+                name: "Achraf Hakimi",
+                position: "Defender",
+                age: 25,
+                country: "Morocco",
+                region: "Casablanca",
+                club: "Paris Saint-Germain",
+                rating: 8.2,
+                potential: 88,
+                contractStatus: "contracted",
+                preferredFoot: "right",
+                photo: "https://via.placeholder.com/60x60/673AB7/FFFFFF?text=AH",
+                stats: {
+                    goals: 3,
+                    assists: 7,
+                    appearances: 21
+                }
+            }
+        ];
+
+        // Global variables
+        let currentPage = 1;
+        const playersPerPage = 8;
+        let filteredPlayers = [...playerData];
+        let sortField = 'name';
+        let sortDirection = 'asc';
+        let currentView = 'table';
+
+        function initPlayerDatabase() {
+            console.log('Initializing Player Database...');
+            
+            // Hide loading overlay after a short delay
+            setTimeout(() => {
+                const morphOverlay = document.getElementById('morphOverlay');
+                if (morphOverlay) {
+                    morphOverlay.classList.add('hidden');
+                    setTimeout(() => {
+                        morphOverlay.style.display = 'none';
+                    }, 500);
+                }
+            }, 1000);
+            
+            // Render initial player data
+            renderPlayers();
+        }
+
+        function setupDatabaseEventListeners() {
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebar = document.getElementById('sidebar');
+            
+            if (mobileMenuToggle && sidebar) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    sidebar.classList.toggle('active');
+                });
+            }
+            
+            // Theme toggle
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Profile dropdown
+            const profileBtn = document.getElementById('profileBtn');
+            const profileDropdown = document.getElementById('profileDropdown');
+            
+            if (profileBtn && profileDropdown) {
+                profileBtn.addEventListener('click', function() {
+                    profileDropdown.classList.toggle('active');
+                    const expanded = profileBtn.getAttribute('aria-expanded') === 'true';
+                    profileBtn.setAttribute('aria-expanded', !expanded);
+                });
+                
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                        profileDropdown.classList.remove('active');
+                        profileBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+            
+            // Global search
+            const globalSearch = document.getElementById('globalSearch');
+            if (globalSearch) {
+                globalSearch.addEventListener('input', function() {
+                    applyFilters();
+                });
+            }
+            
+            // Filter changes
+            const filters = ['positionFilter', 'ageFilter', 'potentialFilter', 'countryFilter', 'regionFilter', 'statusFilter', 'ratingFilter', 'footFilter'];
+            filters.forEach(filterId => {
+                const filter = document.getElementById(filterId);
+                if (filter) {
+                    filter.addEventListener('change', function() {
+                        applyFilters();
+                    });
+                }
+            });
+            
+            // Advanced search button
+            const advancedSearchBtn = document.getElementById('advancedSearchBtn');
+            const advancedFilters = document.getElementById('advancedFilters');
+            
+            if (advancedSearchBtn && advancedFilters) {
+                advancedSearchBtn.addEventListener('click', function() {
+                    advancedFilters.classList.toggle('hidden');
+                    if (advancedFilters.classList.contains('hidden')) {
+                        advancedSearchBtn.innerHTML = '<i class="fas fa-sliders-h"></i> Advanced';
+                    } else {
+                        advancedSearchBtn.innerHTML = '<i class="fas fa-times"></i> Close';
+                    }
+                });
+            }
+            
+            // View toggle buttons
+            const tableViewBtn = document.getElementById('tableViewBtn');
+            const gridViewBtn = document.getElementById('gridViewBtn');
+            const tableView = document.getElementById('tableView');
+            const gridView = document.getElementById('gridView');
+            
+            if (tableViewBtn && gridViewBtn && tableView && gridView) {
+                tableViewBtn.addEventListener('click', function() {
+                    currentView = 'table';
+                    tableViewBtn.classList.add('active');
+                    gridViewBtn.classList.remove('active');
+                    tableView.classList.remove('hidden');
+                    gridView.classList.add('hidden');
+                });
+                
+                gridViewBtn.addEventListener('click', function() {
+                    currentView = 'grid';
+                    gridViewBtn.classList.add('active');
+                    tableViewBtn.classList.remove('active');
+                    gridView.classList.remove('hidden');
+                    tableView.classList.add('hidden');
+                });
+            }
+            
+            // Table sorting
+            const tableHeaders = document.querySelectorAll('.player-table th[data-sort]');
+            tableHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const field = this.getAttribute('data-sort');
+                    if (sortField === field) {
+                        sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        sortField = field;
+                        sortDirection = 'asc';
+                    }
+                    
+                    // Update sort indicators
+                    tableHeaders.forEach(h => {
+                        const icon = h.querySelector('i');
+                        if (h === this) {
+                            icon.className = sortDirection === 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down';
+                        } else {
+                            icon.className = 'fas fa-sort';
+                        }
+                    });
+                    
+                    applyFilters();
+                });
+            });
+            
+            // Pagination
+            const prevPageBtn = document.getElementById('prevPageBtn');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            
+            if (prevPageBtn) {
+                prevPageBtn.addEventListener('click', function() {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        renderPlayers();
+                    }
+                });
+            }
+            
+            if (nextPageBtn) {
+                nextPageBtn.addEventListener('click', function() {
+                    const totalPages = Math.ceil(filteredPlayers.length / playersPerPage);
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        renderPlayers();
+                    }
+                });
+            }
+        }
+
+        function applyFilters() {
+            // Get filter values
+            const searchTerm = document.getElementById('globalSearch').value.toLowerCase();
+            const position = document.getElementById('positionFilter').value;
+            const age = document.getElementById('ageFilter').value;
+            const potential = document.getElementById('potentialFilter').value;
+            const country = document.getElementById('countryFilter').value;
+            const region = document.getElementById('regionFilter').value;
+            const status = document.getElementById('statusFilter').value;
+            const rating = parseFloat(document.getElementById('ratingFilter').value);
+            const foot = document.getElementById('footFilter').value;
+            
+            // Filter players
+            filteredPlayers = playerData.filter(player => {
+                // Search term filter
+                if (searchTerm && !player.name.toLowerCase().includes(searchTerm) && 
+                    !player.club.toLowerCase().includes(searchTerm) && 
+                    !player.country.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+                
+                // Position filter
+                if (position !== 'all') {
+                    const positionMap = {
+                        'gk': 'Goalkeeper',
+                        'df': 'Defender',
+                        'mf': 'Midfielder',
+                        'fw': 'Forward'
+                    };
+                    if (player.position !== positionMap[position]) {
+                        return false;
+                    }
+                }
+                
+                // Age filter
+                if (age !== 'all') {
+                    if (age === 'u18' && player.age >= 18) return false;
+                    if (age === '18-23' && (player.age < 18 || player.age > 23)) return false;
+                    if (age === '24-28' && (player.age < 24 || player.age > 28)) return false;
+                    if (age === '29+' && player.age < 29) return false;
+                }
+                
+                // Potential filter
+                if (potential !== 'all') {
+                    if (potential === 'high' && player.potential < 85) return false;
+                    if (potential === 'medium' && (player.potential < 75 || player.potential >= 85)) return false;
+                    if (potential === 'low' && player.potential >= 75) return false;
+                }
+                
+                // Country filter
+                if (country !== 'all' && player.country.toLowerCase() !== country) {
+                    return false;
+                }
+                
+                // Region filter
+                if (region !== 'all' && player.region !== region) {
+                    return false;
+                }
+                
+                // Contract status filter
+                if (status !== 'all' && player.contractStatus !== status) {
+                    return false;
+                }
+                
+                // Rating filter
+                if (rating > 0 && player.rating < rating) {
+                    return false;
+                }
+                
+                // Preferred foot filter
+                if (foot !== 'all' && player.preferredFoot !== foot) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            // Sort players
+            sortPlayers();
+            
+            // Reset to first page
+            currentPage = 1;
+            
+            // Render players
+            renderPlayers();
+        }
+
+        function sortPlayers() {
+            filteredPlayers.sort((a, b) => {
+                let aValue = a[sortField];
+                let bValue = b[sortField];
+                
+                // Handle special cases for sorting
+                if (sortField === 'potential') {
+                    // Sort by potential (higher is better)
+                    return sortDirection === 'asc' ? aValue - bValue : bValue - aValue;
+                } else if (sortField === 'rating') {
+                    // Sort by rating (higher is better)
+                    return sortDirection === 'asc' ? aValue - bValue : bValue - aValue;
+                } else if (sortField === 'age') {
+                    // Sort by age (younger is better for prospects)
+                    return sortDirection === 'asc' ? aValue - bValue : bValue - aValue;
+                } else {
+                    // Default string sorting
+                    if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+                    if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+                    return 0;
+                }
+            });
+        }
+
+        function renderPlayers() {
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * playersPerPage;
+            const endIndex = startIndex + playersPerPage;
+            const playersToShow = filteredPlayers.slice(startIndex, endIndex);
+            
+            // Update results count
+            const resultsCount = document.getElementById('resultsCount');
+            const currentCount = document.getElementById('currentCount');
+            const totalCount = document.getElementById('totalCount');
+            
+            if (resultsCount && currentCount && totalCount) {
+                currentCount.textContent = filteredPlayers.length;
+                totalCount.textContent = playerData.length;
+                
+                if (filteredPlayers.length === 0) {
+                    resultsCount.innerHTML = 'No players found matching your criteria';
+                }
+            }
+            
+            // Render table view
+            renderTableView(playersToShow);
+            
+            // Render grid view
+            renderGridView(playersToShow);
+            
+            // Update pagination
+            updatePagination();
+        }
+
+        function renderTableView(players) {
+            const tableBody = document.getElementById('playerTableBody');
+            if (!tableBody) return;
+            
+            if (players.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-search" style="font-size: 2rem; color: var(--text-light); margin-bottom: 10px;"></i>
+                            <p>No players found matching your search criteria</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tableBody.innerHTML = players.map(player => `
+                <tr>
+                    <td>
+                        <div class="player-info">
+                            <img src="${player.photo}" alt="${player.name}" class="player-photo">
+                            <div class="player-details">
+                                <div class="player-name">${player.name}</div>
+                                <div class="player-club">${player.club}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="player-position">${player.position}</div>
+                    </td>
+                    <td class="player-age">${player.age}</td>
+                    <td>${player.country}</td>
+                    <td>${player.club}</td>
+                    <td class="player-rating">${player.rating.toFixed(1)}</td>
+                    <td>
+                        <div class="player-potential">
+                            <div class="potential-stars">
+                                ${renderPotentialStars(player.potential)}
+                            </div>
+                            <span>${player.potential}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="player-actions">
+                            <button class="action-btn primary" onclick="viewPlayer(${player.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="action-btn outline" onclick="addToWatchlist(${player.id})">
+                                <i class="fas fa-plus"></i> Watchlist
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderGridView(players) {
+            const gridView = document.getElementById('gridView');
+            if (!gridView) return;
+            
+            if (players.length === 0) {
+                gridView.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 2rem; color: var(--text-light); margin-bottom: 10px;"></i>
+                        <p>No players found matching your search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            gridView.innerHTML = players.map(player => `
+                <div class="player-grid-item">
+                    <div class="player-grid-header">
+                        <img src="${player.photo}" alt="${player.name}" class="player-grid-photo">
+                        <div>
+                            <div class="player-position">${player.position}</div>
+                            <div class="player-rating">${player.rating.toFixed(1)}</div>
+                        </div>
+                    </div>
+                    <div class="player-grid-body">
+                        <div class="player-grid-name">${player.name}</div>
+                        <div class="player-grid-details">
+                            <div class="player-grid-detail">${player.age} years</div>
+                            <div class="player-grid-detail">${player.country}</div>
+                            <div class="player-grid-detail">${player.region}</div>
+                        </div>
+                        <div class="player-grid-stats">
+                            <div class="player-grid-stat">
+                                <div class="player-grid-stat-value">${player.stats.goals || player.stats.cleanSheets || 0}</div>
+                                <div class="player-grid-stat-label">${player.position === 'Goalkeeper' ? 'Clean Sheets' : 'Goals'}</div>
+                            </div>
+                            <div class="player-grid-stat">
+                                <div class="player-grid-stat-value">${player.stats.assists || player.stats.saves || 0}</div>
+                                <div class="player-grid-stat-label">${player.position === 'Goalkeeper' ? 'Saves' : 'Assists'}</div>
+                            </div>
+                            <div class="player-grid-stat">
+                                <div class="player-grid-stat-value">${player.stats.appearances || 0}</div>
+                                <div class="player-grid-stat-label">Apps</div>
+                            </div>
+                            <div class="player-grid-stat">
+                                <div class="player-grid-stat-value">${player.potential}</div>
+                                <div class="player-grid-stat-label">Potential</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="player-grid-footer">
+                        <button class="action-btn outline" onclick="viewPlayer(${player.id})">
+                            <i class="fas fa-eye"></i> View Profile
+                        </button>
+                        <button class="action-btn primary" onclick="addToWatchlist(${player.id})">
+                            <i class="fas fa-plus"></i> Watchlist
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPotentialStars(potential) {
+            let stars = '';
+            const starCount = Math.floor(potential / 20);
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < starCount) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            
+            return stars;
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredPlayers.length / playersPerPage);
+            const paginationInfo = document.getElementById('paginationInfo');
+            const prevPageBtn = document.getElementById('prevPageBtn');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            const paginationNumbers = document.getElementById('paginationNumbers');
+            
+            if (paginationInfo) {
+                paginationInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+            }
+            
+            if (prevPageBtn) {
+                prevPageBtn.disabled = currentPage === 1;
+            }
+            
+            if (nextPageBtn) {
+                nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
+            }
+            
+            if (paginationNumbers) {
+                let pageNumbers = '';
+                
+                // Always show first page
+                pageNumbers += `<div class="pagination-number ${currentPage === 1 ? 'active' : ''}" data-page="1">1</div>`;
+                
+                // Show ellipsis if needed
+                if (currentPage > 3) {
+                    pageNumbers += `<div class="pagination-number disabled">...</div>`;
+                }
+                
+                // Show pages around current page
+                for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
+                    if (i > 1 && i < totalPages) {
+                        pageNumbers += `<div class="pagination-number ${currentPage === i ? 'active' : ''}" data-page="${i}">${i}</div>`;
+                    }
+                }
+                
+                // Show ellipsis if needed
+                if (currentPage < totalPages - 2) {
+                    pageNumbers += `<div class="pagination-number disabled">...</div>`;
+                }
+                
+                // Always show last page if there is more than one page
+                if (totalPages > 1) {
+                    pageNumbers += `<div class="pagination-number ${currentPage === totalPages ? 'active' : ''}" data-page="${totalPages}">${totalPages}</div>`;
+                }
+                
+                paginationNumbers.innerHTML = pageNumbers;
+                
+                // Add event listeners to page numbers
+                const pageNumberElements = paginationNumbers.querySelectorAll('.pagination-number:not(.disabled)');
+                pageNumberElements.forEach(el => {
+                    el.addEventListener('click', function() {
+                        const page = parseInt(this.getAttribute('data-page'));
+                        if (page !== currentPage) {
+                            currentPage = page;
+                            renderPlayers();
+                        }
+                    });
+                });
+            }
+        }
+
+        // Player action functions
+        function viewPlayer(playerId) {
+            showToast(`Viewing player profile for ID: ${playerId}`, 'info');
+            // In a real application, this would navigate to the player profile page
+        }
+
+        function addToWatchlist(playerId) {
+            showToast(`Player added to your watchlist`, 'success');
+            // In a real application, this would add the player to the user's watchlist
+        }
+
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            
+            const themeIcon = document.querySelector('.theme-icon');
+            if (themeIcon) {
+                themeIcon.className = newTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.querySelector('.toast-message');
+            const toastIcon = document.querySelector('.toast-icon');
+            
+            if (!toast || !toastMessage || !toastIcon) return;
+            
+            // Set message and icon based on type
+            toastMessage.textContent = message;
+            
+            switch(type) {
+                case 'success':
+                    toastIcon.className = 'toast-icon fas fa-check-circle';
+                    toast.style.borderLeft = '4px solid var(--success-color)';
+                    break;
+                case 'error':
+                    toastIcon.className = 'toast-icon fas fa-exclamation-circle';
+                    toast.style.borderLeft = '4px solid var(--error-color)';
+                    break;
+                case 'warning':
+                    toastIcon.className = 'toast-icon fas fa-exclamation-triangle';
+                    toast.style.borderLeft = '4px solid var(--warning-color)';
+                    break;
+                default:
+                    toastIcon.className = 'toast-icon fas fa-info-circle';
+                    toast.style.borderLeft = '4px solid var(--info-color)';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                hideToast();
+            }, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.classList.remove('show');
+            }
+        }
+
+        // Close toast when close button is clicked
+        const toastClose = document.getElementById('toastClose');
+        if (toastClose) {
+            toastClose.addEventListener('click', hideToast);
+        }
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            const themeIcon = document.querySelector('.theme-icon');
+            if (themeIcon) {
+                themeIcon.className = savedTheme === 'light' ? 'fas fa-moon theme-icon' : 'fas fa-sun theme-icon';
+            }
+        }
+    </script>
+</body>
+</html>

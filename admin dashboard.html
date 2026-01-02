@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalantaScout - Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/admin dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="morph-overlay" id="morphOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading Admin Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>TalantaScout</span>
+            </div>
+        </div>
+
+        <div class="module-heading">
+            <h1>ADMIN DASHBOARD</h1>
+            <div class="package-badge admin">ADMIN ACCESS</div>
+        </div>
+
+        <nav class="nav-menu">
+            <ul>
+                <li class="active">
+                    <a href="admin dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin user management.html" class="nav-item">
+                        <i class="fas fa-users"></i>
+                        <span>User Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin lobby.html" class="nav-item">
+                        <i class="fas fa-door-open"></i>
+                        <span>Lobby</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin subscription-control.html" class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Subscription Control</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin content-management.html" class="nav-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Content Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin platform-analysis.html" class="nav-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Platform Analysis</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin audit logs.html" class="nav-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin support-moderation.html" class="nav-item">
+                        <i class="fas fa-headset"></i>
+                        <span>Support & Moderation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="admin settings.html" class="nav-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>System Settings</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="logout-section">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>Admin Dashboard</h2>
+                <p class="header-subtitle">Welcome back, System Administrator</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-filter">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="dashboardDate" value="2025-01-08">
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+                <div class="profile-container">
+                    <button class="profile-btn" id="profileBtn" aria-label="User profile" aria-expanded="false">
+                        <img src="https://via.placeholder.com/40x40/1B5E20/FFFFFF?text=SA" alt="Profile" class="profile-img">
+                        <span class="profile-name">Admin User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="admin profile.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> My Profile
+                        </a>
+                        <a href="../html/admin settings.html" class="dropdown-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <button id="logoutDropdown" class="dropdown-item logout-item">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Cards -->
+        <div class="overview-cards">
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Total Users</h3>
+                    <div class="amount" id="totalUsers">1,247</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 12% this month
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-user-plus"></i>
+                </div>
+                <div class="card-content">
+                    <h3>New Registrations</h3>
+                    <div class="amount" id="newRegistrations">86</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 8% this week
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Revenue</h3>
+                    <div class="amount" id="revenue">KSh 124,500</div>
+                    <div class="change positive">
+                        <i class="fas fa-arrow-up"></i> 15% this month
+                    </div>
+                </div>
+            </div>
+            <div class="card stats-card">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <h3>Pending Issues</h3>
+                    <div class="amount" id="pendingIssues">23</div>
+                    <div class="change negative">
+                        <i class="fas fa-arrow-up"></i> 5% this week
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-grid">
+            <!-- User Management Section -->
+            <div class="dashboard-section full-width" id="user-management-section">
+                <div class="section-header">
+                    <h3>User Management</h3>
+                    <a href="admin user management.html" class="view-all">Manage All Users</a>
+                </div>
+                <div class="section-content">
+                    <div class="table-container">
+                        <table id="userTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>User Type</th>
+                                    <th>Package</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Users will be loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lobby Section -->
+            <div class="dashboard-section" id="lobby-section">
+                <div class="section-header">
+                    <h3>Lobby - Online Users</h3>
+                    <a href="admin lobby.html" class="view-all">View All</a>
+                </div>
+                <div class="section-content">
+                    <div class="online-users" id="onlineUsers">
+                        <!-- Online users will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription Control Section -->
+            <div class="dashboard-section" id="subscription-section">
+                <div class="section-header">
+                    <h3>Subscription Overview</h3>
+                    <a href="admin subscription-control.html" class="view-all">Manage Subscriptions</a>
+                </div>
+                <div class="section-content">
+                    <div class="subscription-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Basic</span>
+                            <span class="stat-value">845</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Bronze</span>
+                            <span class="stat-value">256</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Silver</span>
+                            <span class="stat-value">124</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Gold</span>
+                            <span class="stat-value">22</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Analysis Section -->
+            <div class="dashboard-section full-width" id="analysis-section">
+                <div class="section-header">
+                    <h3>Platform Analytics</h3>
+                    <a href="admin platform-analysis.html" class="view-all">View Detailed Reports</a>
+                </div>
+                <div class="section-content">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h4>User Activity</h4>
+                            <div class="analytics-chart" id="userActivityChart">
+                                <!-- Chart will be rendered by JavaScript -->
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h4>Revenue Trends</h4>
+                            <div class="analytics-chart" id="revenueChart">
+                                <!-- Chart will be rendered by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Logs Section -->
+            <div class="dashboard-section full-width" id="audit-section">
+                <div class="section-header">
+                    <h3>Recent Audit Logs</h3>
+                    <a href="admin audit logs.html" class="view-all">View All Logs</a>
+                </div>
+                <div class="section-content">
+                    <div class="table-container">
+                        <table id="auditTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Resource</th>
+                                    <th>IP Address</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Audit logs will be loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support & Moderation Section -->
+            <div class="dashboard-section" id="support-section">
+                <div class="section-header">
+                    <h3>Support Tickets</h3>
+                    <a href="admin subscription-control.html" class="view-all">Manage All Tickets</a>
+                </div>
+                <div class="section-content">
+                    <div class="ticket-list" id="ticketList">
+                        <!-- Support tickets will be loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Management Section -->
+            <div class="dashboard-section" id="content-section">
+                <div class="section-header">
+                    <h3>Content Management</h3>
+                    <a href="admin content-management.html" class="view-all">Manage Content</a>
+                </div>
+                <div class="section-content">
+                    <div class="content-stats">
+                        <div class="content-item">
+                            <span class="content-label">Videos</span>
+                            <span class="content-value">1,245</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-label">Articles</span>
+                            <span class="content-value">342</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-label">Training Plans</span>
+                            <span class="content-value">156</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="content-label">Pending Reviews</span>
+                            <span class="content-value">23</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p class="footer-text">© 2025 TalantaScout. Admin Dashboard - System Management</p>
+                <div class="footer-links">
+                    <a href="#terms" class="footer-link">Terms</a>
+                    <a href="#privacy" class="footer-link">Privacy</a>
+                    <a href="#support" class="footer-link">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="userModalTitle">User Details</h3>
+                <button class="close-modal" id="closeUserModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details" id="userDetails">
+                    <!-- User details will be loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+ <!-- Add this script tag -->
+    <script src="../js/language-switcher.js" defer></script>
+    
+    <!-- Optional: Add CSS for better integration -->
+    <style>
+        /* Add smooth transitions for text changes */
+        [data-talanta-lang] {
+            transition: opacity 0.3s ease;
+        }
+        
+        /* Style for form elements */
+        .talanta-lang-btn:hover {
+            background-color: #3498db !important;
+        }
+    </style>
+</head>
+    <script src="../js/admin dashboard.js"></script>
+</body>
+</html>
